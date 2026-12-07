@@ -17,13 +17,15 @@ operators to the measured experiments.
   response-token activations from matched styled and plain answers. Their
   [method records](persona_literature_workflow.md#consolidated-method-contracts)
   explain how those contrasts were adapted and evaluated.
-- **Fixed projection targeting and SAPS.** The Mistral comparison tested
+- [**Fixed projection targeting and SAPS**](#saps-as-a-local-feedback-rule).
+  The Mistral comparison tested
   sarcastic rewriting. Fixed targeting uses one reference activation to
   calculate an edit. SAPS recalculates the edit from the current activation as
   generation proceeds. The [measured comparison](steering_reference.md#method-distinction)
   reports the tradeoff between sarcasm and preserving meaning.
-- **GCAD.** The Qwen studies fitted attention-output contrasts from matched
+- [**GCAD**](#gcad-starts-from-the-attention-writer). The Qwen studies fitted attention-output contrasts from matched
   prompts and used a token-dependent gate to scale the added contrast. The
+  [gate equation](#the-gate-is-a-compatibility-proxy) defines that scaling. The
   [7B results](steering_reference.md) cover separate profanity, impoliteness and
   sarcasm controls. The [27B follow-up](qwen38_sarcasm_results.md) used prompted
   and random-direction comparisons and replayed the same tokens to measure how

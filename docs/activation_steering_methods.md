@@ -5,9 +5,11 @@ directions, coefficient units, projection geometry and
 the distinction between a mechanical intervention and a behavioral claim.
 
 The 4B study compared two edits to a model's internal activations during
-inference. **Fixed subtraction** applies the same displacement to each affected
-activation. **Projection removal** removes the component already present along
-the fitted direction, so the edit depends on the activation at each position.
+inference. [**Fixed subtraction**](#approach-1-a-fixed-shift-at-one-block) applies
+the same displacement to each affected activation.
+[**Projection removal**](#approach-2-remove-the-current-projection-across-all-blocks)
+removes the component already present along the fitted direction, so the edit
+depends on the activation at each position.
 Both methods leave the model weights fixed. The derivations below use the 4B
 experiment. See [7B transfer](#transfer-to-qwen25-7b) for the follow-up.
 

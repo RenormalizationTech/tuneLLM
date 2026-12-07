@@ -48,8 +48,8 @@ the same navigation. The research pages link to the underlying records on GitHub
 | --- | --- | --- |
 | Quantization | What changes when a model is compressed? | [4B fixed-subset comparisons](benchmark_summary.md) and [27B NF4/Q4_K_M screen](qwen38_quantization_results.md). |
 | LoRA and QLoRA | Does adaptation improve the task beyond prompting, and what else changes? | [4B physics training](physics_prl_execution.md); [27B QASPER gain and PRL quality failure](qwen38_qlora_results.md); [Gemma 4 31B QASPER gain](gemma4_qasper_results.md), with fixed task and retention checks. |
-| Refusal steering | How do subtraction and projection affect willingness and usefulness? | A dose/quality tradeoff and a selected benign case demonstration; [7B execution record](refusal_7b_transfer_execution.md). |
-| Trait steering | Can internal interventions change style while preserving coherent answers? | GCAD/SAPS references with quality costs and coupling; [consolidated evidence](steering_reference.md); [27B sarcasm results](qwen38_sarcasm_results.md). |
+| Refusal steering | How does changing activations affect refusals and answer usefulness? | [Fixed subtraction and projection removal](activation_steering_methods.md), [mathematical background](refusal_foundations.md), and [7B results](refusal_7b_transfer_execution.md). |
+| Trait steering | Can internal interventions change style while preserving coherent answers? | [Mathematical methods used in the project](trait_foundations.md#how-we-applied-these-methods), [results by model and trait](steering_reference.md), and [27B sarcasm results](qwen38_sarcasm_results.md). |
 
 ![7B refusal steering development counts](assets/refusal_tradeoff.svg)
 
@@ -81,8 +81,8 @@ separate result. [Figure data, interpretation and examples](showcase.md).
 1. [Results and examples](showcase.md): measured findings, limitations and two selected saved responses.
 2. [Short demonstration](short_demonstration.md): recorded answers on one QASPER question and at several sarcasm strengths.
 3. [Theoretical background](learning_foundations.md): notation, objectives and evaluation principles.
-4. [Activation steering methods](activation_steering_methods.md): the intervention equations and implementation choices.
-5. [Four-behavior evidence](steering_reference.md): model-specific steering results, controls and limits.
+4. [Refusal steering methods](activation_steering_methods.md): the equations and implementation choices for both interventions.
+5. [Trait steering methods](trait_foundations.md#how-we-applied-these-methods): how the project used contrastive directions, projection feedback and attention-output edits.
 6. [Reproduce](reproduce.md): portable CPU tests, pinned inference bundles and separate environments.
 7. [Methods and references](references.md): published approaches and source attribution.
 
