@@ -1,6 +1,7 @@
 # 27B sarcasm: results and interpretation
 
-GCAD induced strong judged sarcasm on Qwen3.8-27B at strengths 8 and 16,
+Gated Cropped Attention-Delta (GCAD) induced strong judged sarcasm on
+Qwen3.8-27B at strengths 8 and 16,
 with coherence losses that failed the registered acceptance rules. **No tested
 strength passed all gates.** The original study closed as `development_null`;
 the separate stronger-setting follow-up closed as `exploratory_null_through_b16`.

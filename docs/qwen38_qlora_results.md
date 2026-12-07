@@ -1,9 +1,11 @@
 # 27B QLoRA: QASPER and PRL adapters
 
 Two independent QLoRA adapters were trained from the same Qwen3.8-27B NF4
-base. **QASPER passed its registered custom-subset task and retention gates.**
-**PRL failed its abstract-quality gates** and is published as an experimental
-negative result. The unadapted base is preferred for that PRL task.
+base. **The QASPER adapter passed its registered task and retention gates** on a
+custom subset of the research-paper question-answering dataset. **The abstract
+adapter failed its quality gates** on papers associated with *Physical Review
+Letters* (PRL), and the evaluator preferred the unadapted base model.
+See [Key terms](index.md#key-terms) for the study and format names.
 
 The [QLoRA background](qlora_foundations.md) explains low-rank adaptation;
 the [27B quantization results](qwen38_quantization_results.md) describe the base.

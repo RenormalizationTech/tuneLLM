@@ -1,8 +1,8 @@
 # Established steering references
 
-[Trait-steering background](trait_foundations.md) defines the GCAD
-attention delta and gate, SAPS projection feedback, and why geometric directions
-do not guarantee independent behaviors.
+[Trait-steering background](trait_foundations.md) explains Gated Cropped
+Attention-Delta (GCAD), Scaled Autoregressive Projection Steering (SAPS), and
+how geometric directions relate to observed behavior.
 
 These interventions change model activations during inference and leave model
 weights fixed. Physics LoRA/QLoRA trains adapter weights in separate studies. The

@@ -1,6 +1,10 @@
 # Use the published 27B sarcasm controls
 
-The experimental [HF controls package](https://huggingface.co/RenormalizationTech/qwen38-27b-sarcasm-gcad-controls) exposes **tunable inference-time GCAD strength**. It contains the bank and standalone runtime; the [NF4 base](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-NF4) is downloaded separately. Model weights remain frozen.
+The experimental [Hugging Face controls package](https://huggingface.co/RenormalizationTech/qwen38-27b-sarcasm-gcad-controls)
+lets you set the strength of Gated Cropped Attention-Delta (GCAD) during
+generation. It contains the steering data and code. Download the
+[quantized base model](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-NF4)
+separately. Model weights remain frozen.
 
 Status: **published and independently verified, 2026-11-19**. This is an experimental demonstration, not a validated quality-preserving controller. The original `development_null` and follow-up `exploratory_null_through_b16` remain unchanged.
 

@@ -1,6 +1,9 @@
 # Tunable GCAD on the 27B model
 
-GCAD changes activations during inference while leaving the base model weights frozen. A user can change its base strength without training another model. The extraction bank, intervention sites and gate rule define the controller; the strength controls its nominal amplitude.
+Gated Cropped Attention-Delta (GCAD) changes activations during inference while
+leaving the base model weights frozen. A user can change its base strength
+without training another model. The extraction bank, intervention sites and
+gate rule define the controller. Strength controls the size of the requested edit.
 
 No tested strength passed every style and quality criterion. Strength 8 is the
 experimental demonstration default and failed the coherence criterion.

@@ -27,23 +27,30 @@ methods, theory and the full experiment records.
 ## Terms used here
 
 - **Quantization** stores weights at lower precision to reduce memory. **NF4**
-  is a 4-bit format used with Transformers/bitsandbytes; **GGUF** (BF16, Q8_0,
-  Q4_K_M) is the llama.cpp file format.
-- **LoRA** trains a small low-rank update while the original weights stay
-  frozen; **QLoRA** does this on top of a 4-bit (NF4) base. The result is a small
-  *adapter* loaded alongside the base model.
+  is 4-bit NormalFloat. **GGUF** is the llama.cpp model file format and supports
+  several precisions, including **BF16** (bfloat16).
+- **LoRA** (Low-Rank Adaptation) trains a small update while the original weights
+  stay frozen. **QLoRA** trains a LoRA adapter on a quantized base model.
 - **Activation steering** adds or removes a direction in the model's internal
   activations during generation, without retraining. **GCAD** (Gated Cropped
   Attention-Delta) and **SAPS** (Scaled Autoregressive Projection Steering) are
   published variants used for writing traits.
 - A **gate** is a pass/fail criterion fixed before the final evaluation, for
   example "coherence may not drop by more than 20 points".
-- **Retention checks** are small fixed general-task subsets (multiple choice,
-  GSM8K arithmetic, IFEval instruction following) used to detect regressions.
-- **QASPER** is a dataset of questions about research papers. **Answer F1** here
-  measures how closely an answer's words match the reference answer.
+- **Retention checks** look for regressions on fixed sets of multiple-choice,
+  grade-school math (GSM8K), and instruction-following (IFEval) questions.
+- **QASPER** is a dataset of questions about research papers. The
+  [authors loosely derive the name](https://arxiv.org/html/2105.03011#S1) from *Question
+  Answering over Scientific Research Papers*. **Answer F1** scores overlap
+  with the reference answer by balancing precision and recall.
+- **PRL** is *Physical Review Letters*. **NLL** means negative log-likelihood,
+  a measure of how much probability a model assigns to the reference text.
+  **CI** means confidence interval, and **MC** means multiple choice.
 - An **AI judge** is a language model that scores outputs with a fixed rubric
   (see [measurement and provenance](#measurement-and-provenance)).
+
+See the [documentation glossary](docs/index.md#key-terms) for the benchmark and
+model format names.
 
 ## Results at a glance
 
@@ -213,7 +220,7 @@ All studies reported here are complete, and their registered outcomes are
 fixed: later work will not re-score or replace them. The project remains open
 to new questions. Any further experiment will be registered as a separate study
 with its own data, criteria and resource limits, and reported against its own
-baseline. Not currently pursued: ARA, broad parameter sweeps, retuning the joint
+baseline. Not currently pursued: broad parameter sweeps, retuning the joint
 trait controller, and production deployment. The
 [project status page](docs/project_tracks.md) is the authoritative summary;
 [plan.md](plan.md) and the [earlier roadmap](docs/project_tracks_history.md) are

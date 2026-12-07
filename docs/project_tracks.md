@@ -16,7 +16,7 @@ fixed; later work will not re-score or replace them.
 The project remains open to new questions. Any further experiment will be
 registered as a separate study, with its own data, acceptance criteria and
 resource limits, and reported against its own baseline. Not currently pursued:
-ARA, broad parameter sweeps, further 4B/7B refusal retuning, joint
+broad parameter sweeps, further 4B/7B refusal retuning, joint
 trait-controller retuning, production controllers and a Gemma PRL abstract study (proposed, never started).
 
 ## Completed studies

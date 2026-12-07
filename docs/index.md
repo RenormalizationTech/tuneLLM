@@ -6,7 +6,7 @@ tuneLLM studies how to make language models smaller, adapt them to specific
 tasks, and change how they answer without retraining. The experiments compare
 each change with the original model or a prompting baseline. They report where
 answers improved, where quality dropped, and which experiments failed to meet
-their criteria.
+their criteria. See [Key terms](#key-terms) for the method and benchmark names.
 
 ## Find what you need
 
@@ -27,20 +27,46 @@ the same navigation. The research pages link to the underlying records on GitHub
 ## Key terms
 
 - **Quantization** stores model weights at lower precision to reduce memory use.
-  NF4 is a 4-bit representation. GGUF is a file format that can store weights at
-  several precisions.
-- **LoRA** trains a small set of additional weights called an *adapter*. QLoRA
-  trains an adapter on top of a quantized base model.
+  **NF4** is 4-bit NormalFloat. **BF16** is the 16-bit bfloat16 representation.
+  **GGUF** is a model file format used by llama.cpp. It can store weights at
+  several precisions. **Q4_K_M** is a GGUF quantization preset that uses mostly
+  4-bit weights.
+- **LoRA** (Low-Rank Adaptation) trains additional weights called an *adapter*.
+  **QLoRA** trains a LoRA adapter on a quantized base model.
 - **Activation steering** changes the model's internal signals as it generates
-  an answer. GCAD and SAPS are two steering methods used here.
-- **QASPER** is a dataset for answering questions about research papers. Answer
-  F1 measures word overlap with reference answers. **PRL** is *Physical Review
-  Letters*, the journal associated with the papers used in the abstract studies.
+  an answer. **GCAD** (Gated Cropped Attention-Delta) adds a learned attention
+  change scaled separately for each token. **SAPS** (Scaled Autoregressive
+  Projection Steering) recomputes its edit during generation to move an
+  activation toward a target projection.
+- **QASPER** is a question-answering dataset based on research papers. The
+  [authors loosely derive the name](https://arxiv.org/html/2105.03011#S1) from *Question
+  Answering over Scientific Research Papers*. **Answer F1** scores overlap
+  with reference answers by balancing precision and recall.
+- **PRL** is *Physical Review Letters*, the journal associated with the papers
+  used in the physics abstract studies.
+- **Evaluation benchmarks.** **MMLU** (Massive Multitask Language Understanding)
+  contains multiple-choice questions across subjects. **GSM8K** (Grade School
+  Math 8K) contains math word problems. **IFEval** (Instruction-Following
+  Evaluation) checks whether responses follow verifiable instructions.
 - A **gate** is a preset pass/fail criterion. **Retention checks** look for drops
   in performance on other tasks after adaptation.
+- **NLL** (negative log-likelihood) measures how much probability a model
+  assigns to the reference text. Lower values mean a better fit to that text.
+  **CI** means confidence interval. **MC** means multiple choice.
 - An **AI judge** is a language model that rates answers using written scoring
   rules. The steering and abstract studies identify where those ratings were
   used. See [measurement and provenance](../README.md#measurement-and-provenance).
+
+In model names, **B** denotes billions of parameters. **GPU** means graphics
+processing unit, and **CPU** means central processing unit. **HF** refers to
+Hugging Face, which hosts the published artifacts.
+
+The implementation guides also use **FP32** (32-bit floating point), **PEFT**
+(parameter-efficient fine-tuning), and **CLI** (command-line interface).
+Attention terms include **KV cache** (key–value cache), **GQA** (grouped-query
+attention), **RoPE** (rotary position embeddings), and **SDPA** (scaled
+dot-product attention). See [attention and the residual stream](learning_foundations.md#attention-and-the-residual-stream)
+for the underlying mechanics.
 
 ## Research tracks
 

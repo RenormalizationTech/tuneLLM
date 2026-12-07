@@ -7,9 +7,8 @@ output level.
 
 The formulation builds on [attention and residual states](learning_foundations.md#attention-and-the-residual-stream)
 and [steering geometry](refusal_foundations.md).
-The [trait results](steering_reference.md) and
-[GCAD implementation discussion](gcad_and_combined_control.md) connect these
-operators to the measured experiments.
+The [trait results](steering_reference.md) connect these operators to the
+measured experiments.
 
 ## How we applied these methods
 
@@ -17,14 +16,14 @@ operators to the measured experiments.
   response-token activations from matched styled and plain answers. Their
   [method records](persona_literature_workflow.md#consolidated-method-contracts)
   explain how those contrasts were adapted and evaluated.
-- [**Fixed projection targeting and SAPS**](#saps-as-a-local-feedback-rule).
-  The Mistral comparison tested
-  sarcastic rewriting. Fixed targeting uses one reference activation to
-  calculate an edit. SAPS recalculates the edit from the current activation as
-  generation proceeds. The [measured comparison](steering_reference.md#method-distinction)
+- [**Fixed projection targeting and Scaled Autoregressive Projection Steering (SAPS)**](#saps-as-a-local-feedback-rule).
+  The Mistral comparison tested sarcastic rewriting. Fixed targeting uses one
+  reference activation to calculate an edit. SAPS recalculates the edit from the
+  current activation as generation proceeds. The [measured comparison](steering_reference.md#method-distinction)
   reports the tradeoff between sarcasm and preserving meaning.
-- [**GCAD**](#gcad-starts-from-the-attention-writer). The Qwen studies fitted attention-output contrasts from matched
-  prompts and used a token-dependent gate to scale the added contrast. The
+- [**Gated Cropped Attention-Delta (GCAD)**](#gcad-starts-from-the-attention-writer).
+  The Qwen studies fitted attention-output contrasts from matched prompts and
+  used a token-dependent gate to scale the added contrast. The
   [gate equation](#the-gate-is-a-compatibility-proxy) defines that scaling. The
   [7B results](steering_reference.md) cover separate profanity, impoliteness and
   sarcasm controls. The [27B follow-up](qwen38_sarcasm_results.md) used prompted
@@ -100,7 +99,7 @@ not retroactively alter KV entries already computed before the hook.
 
 ## GCAD attention-delta extraction
 
-GCAD stands for Gated Cropped Attention-Delta. At one layer, let
+At one layer, let
 \(A^{(h)}_{tj}\) be head \(h\)'s ordinary causal attention weight from query
 position \(t\) to source position \(j\). With system-prompt positions
 \(\mathcal S\), define

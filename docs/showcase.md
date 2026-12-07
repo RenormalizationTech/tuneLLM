@@ -8,8 +8,9 @@ usefulness or coherence in some settings.
 Each section states the measured result first, then its limitations. Sarcasm,
 coherence, refusal, usefulness and PRL preference are AI-judge scores (see
 [selection and provenance](#selection-and-provenance)); QASPER and retention
-scores are computed by fixed scripts. For recorded answers without a GPU, see the
-[short demonstration](short_demonstration.md).
+scores are computed by fixed scripts. See [Key terms](index.md#key-terms) for the
+dataset and method names, or the [short demonstration](short_demonstration.md)
+for recorded answers.
 
 ## Gemma 4 31B QASPER
 
@@ -75,8 +76,9 @@ See the [QLoRA methods and results](qwen38_qlora_results.md),
 
 ![27B sarcasm and coherence development results](assets/qwen38_sarcasm.svg)
 
-A fresh GCAD bank from 90 eligible pairs was applied at six full-attention
-sites in the hybrid NF4 model. Attention-gate and cache-hook checks passed, and
+A fresh Gated Cropped Attention-Delta (GCAD) bank from 90 eligible pairs was
+applied at six full-attention sites in the hybrid NF4 model. Attention-gate and
+cache-hook checks passed, and
 both strengths changed every baseline answer. Development sarcasm stayed at
 **0.00 / 0.19** for coefficients 1/2, versus **0.00** baseline and **69.22**
 prompted. Neither strength produced an answer scoring at least 50. The

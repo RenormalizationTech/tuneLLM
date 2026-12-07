@@ -16,7 +16,12 @@ These measurements compare seven model configurations on fixed subsets. The
 | q8 | 89 | 61 | 121 | 25 |
 | q4 | 89 | 61 | 116 | 24 |
 
-Each full condition has 384 items. General/physics use custom zero-shot MMLU likelihood subsets; GSM8K uses last-number fallback; IFEval uses official prompt-level strict scoring. These are not full leaderboard scores.
+Each condition has 384 items. General and physics use custom subsets of
+Massive Multitask Language Understanding (MMLU), scored by likelihood without
+worked examples in the prompt. Grade School Math 8K (GSM8K) scoring falls back
+to the last number in the response. Instruction-Following Evaluation (IFEval)
+uses the official prompt-level strict scoring rules. These measurements cover
+subsets of the benchmarks.
 
 Saved NF4 and BF16 Transformers are different workflow representations; GGUF uses llama.cpp with batch one, while Transformers generation uses batch eight. Greedy decoding, non-thinking mode and seed 42 are fixed. GSM8K/IFEval output caps are 512/1024 tokens. Close counts do not establish equivalence or a universal quantization verdict.
 

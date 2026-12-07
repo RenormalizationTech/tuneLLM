@@ -5,6 +5,8 @@ judge journals, downloaded author code, model weights and some licensed prepared
 datasets live in ignored local directories. A checkout does not recreate them.
 Use a published inference bundle to try an artifact; historical runbooks describe
 the original, frozen experiments and are not clean-checkout setup scripts.
+See [Key terms](index.md#key-terms) for model formats, attention abbreviations
+and benchmark names.
 
 ## Local-only references
 

@@ -5,10 +5,11 @@ project's custom text-only evaluation.** Strict primary Answer F1 is **0.640**
 against a **0.000 format floor**. In the lenient diagnostic, Answer F1 improves
 from **0.334 to 0.640**, with gain interval **[0.251, 0.362]**.
 The questions were previously used to evaluate Qwen, so this is not a fresh
-held-out study, and it is not the full official QASPER benchmark. QASPER asks
-questions about research papers; Answer F1 measures word overlap with reference
-answers, and Evidence F1 measures overlap with the reference supporting
-paragraphs.
+held-out study, and it is not the full official QASPER benchmark. The
+[QASPER authors](https://arxiv.org/html/2105.03011#S1) loosely derive the name from
+*Question Answering over Scientific Research Papers*. Answer F1 measures word
+overlap with reference answers, and Evidence F1 measures overlap with the
+reference supporting paragraphs.
 
 The [adapter package](https://huggingface.co/RenormalizationTech/Gemma-4-31B-tuneLLM-QASPER-QLoRA/tree/b3ca7a48aa6a95245c5778e2c2473d8129f58bbb) is public and independently reload-verified;
 see the [public verification receipt](../results/gemma4_qasper_public_verification_01.json).
