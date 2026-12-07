@@ -2,9 +2,13 @@
 
 GCAD changes activations during inference while leaving the base model weights frozen. A user can change its base strength without training another model. The extraction bank, intervention sites and gate rule define the controller; the strength controls its nominal amplitude.
 
-The registered outcome is `exploratory_null_through_b16`: no strength passed every trait/quality gate. The owner-selected strength 8 is an experimental demonstration default, not a validated balanced setting.
+No tested strength passed every style and quality criterion. Strength 8 is the
+experimental demonstration default and failed the coherence criterion.
 
-This guide connects the [general trait-steering theory](trait_foundations.md#gcad-starts-from-the-attention-writer), the [27B implementation](../scripts/qwen38_gcad_port.py) and the [completed activation/strength experiment](qwen38_sarcasm_followup_execution.md). The [published package and usage guide](qwen38_sarcasm_release.md) gives the shorter user-facing explanation and pinned download commands. The original [HF card draft](qwen38_sarcasm_hf_card_draft.md) is retained unchanged as a historical staging input.
+This guide connects the [general trait-steering theory](trait_foundations.md#gcad-starts-from-the-attention-writer),
+the [27B implementation](../scripts/qwen38_gcad_port.py) and the
+[completed experiment](qwen38_sarcasm_followup_execution.md). The
+[usage guide](qwen38_sarcasm_release.md) provides pinned downloads and commands.
 
 ## What users tune
 
@@ -18,7 +22,9 @@ The existing research hook takes `base_coef`, denoted \(b\) below. The published
 | 8 | Sarcasm 88.50; coherence 58.94 | Experimental demonstration default; fails relative coherence 58.94 < 64.28 |
 | 16 | Sarcasm 95.16; coherence 34.59 | Stronger experimental setting with substantial quality loss |
 
-The baseline scores 0.00/84.28; the explicit-instruction reference scores 55.56/76.00. Values between the tested strengths are configurable in the research hook but have not been evaluated. Strength 8 is the owner-chosen experimental demonstration default, not a validated balanced setting. No strength passed every registered acceptance gate.
+The baseline scores 0.00 for sarcasm and 84.28 for coherence. A direct
+sarcasm instruction scores 55.56 and 76.00 on those measures. The study
+evaluated the fixed strengths in the table.
 
 Only \(b\) needs to be exposed as the ordinary user control. For the measured 27B profile, keep the following fixed:
 

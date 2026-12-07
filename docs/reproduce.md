@@ -6,6 +6,13 @@ datasets live in ignored local directories. A checkout does not recreate them.
 Use a published inference bundle to try an artifact; historical runbooks describe
 the original, frozen experiments and are not clean-checkout setup scripts.
 
+## Local-only references
+
+Links marked **local only** refer to files outside the public repository, such
+as raw generations, evaluator logs or saved intermediate model states. Use the
+[release catalog](../releases/README.md) for downloadable artifacts and the
+[results index](../results/README.md) for public experiment records.
+
 ## Small portable CPU checks
 
 From the repository root, create a separate environment. Python 3.10 or 3.11 is

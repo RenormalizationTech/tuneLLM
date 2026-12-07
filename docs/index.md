@@ -21,10 +21,8 @@ their criteria.
 | [Project status](project_tracks.md) | Completed studies, their outcomes and what is not currently pursued. |
 | [Theoretical background](learning_foundations.md) | Formulations, assumptions and primary references underlying the methods and implementation choices. |
 
-Use the left sidebar to switch topics, its search box to find a term, and
-**On this page** to jump between headings. On a phone, open **Menu** for the
-same site navigation. Historical protocols are under **Research archive**;
-they remain searchable and keep their original URLs.
+Use the sidebar to switch topics or search. On a phone, open **Menu** to view
+the same navigation. The research pages link to the underlying records on GitHub.
 
 ## Key terms
 
@@ -109,11 +107,10 @@ studies and would not change these results. The
 [project status](project_tracks.md) page summarizes each study and what is not
 currently pursued.
 
-All Markdown documents under `docs/` are published on this site. Protocols,
-closeouts and execution notes keep their original decisions and wording; they
-are records of what was run, not current setup instructions, and some refer to
-local run directories that are not in the repository. Use the
-[reproduction guide](reproduce.md) for public entry points.
+The [research records on GitHub](https://github.com/RenormalizationTech/tuneLLM/tree/main/docs)
+contain the original protocols, closeouts and execution notes. The
+[reproduction guide](reproduce.md) explains which checks and released artifacts
+can be used from a fresh checkout.
 
 For source and data terms, read the [third-party notices](../THIRD_PARTY_NOTICES.md)
 and [references](references.md).

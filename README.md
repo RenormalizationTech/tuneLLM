@@ -222,7 +222,8 @@ historical.
 ## Repository layout
 
 Use the [file organization and storage rules](docs/file_organization.md) when
-adding runs, results, model assets or releases.
+adding runs, results, model assets or releases. The [website build guide](docs/website.md)
+describes local preview and deployment.
 
 | Location | Purpose |
 | --- | --- |

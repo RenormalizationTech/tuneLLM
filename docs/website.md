@@ -1,8 +1,8 @@
 # Build and maintain this documentation site
 
-The website renders the existing `docs/` Markdown with MkDocs and publishes it
-through GitHub Pages. Markdown remains the source for both GitHub and the site;
-there is no separate copy of the research narrative to maintain.
+MkDocs builds the public pages listed in `nav` in [mkdocs.yml](../mkdocs.yml).
+GitHub Pages publishes that build. The repository keeps the full Markdown
+collection, including the earlier research records and these build instructions.
 
 ## Local build
 
@@ -25,11 +25,10 @@ outputs/docs-site-env/bin/python -B -m scripts.check_docs_site outputs/docs-site
 
 ## Links and page organization
 
-Links between Markdown files under `docs/` become website links. Images and
-other documentation assets remain local website assets. During the build,
-relative links to tracked code, configurations, JSON results, release cards or
-root documents outside `docs/` are routed to the public GitHub repository.
-The original Markdown files are not rewritten.
+Links between published pages stay within the site. Links to other tracked
+Markdown, code, configurations, results or release cards open on GitHub. Images
+and other site assets still load from the website. Add a page to `nav` when it
+belongs in the public sidebar and search index.
 
 ## Local only references
 
@@ -43,19 +42,15 @@ portable setup instruction.
 The persistent left sidebar contains site-wide navigation and search, opening
 with **Start here** (Overview, Short demonstration, Results and examples,
 Reproduce, Project status and Theoretical background). Expand a research track
-for its guides. **Research archive** contains earlier protocols, drafts and logs.
-The archive stays collapsed until you open it or visit an archived page. The
-sidebar highlights the current page. The
+for its guides. The sidebar highlights the current page. The
 release catalog, GitHub source and Hugging Face are direct resource links in
 the sidebar.
 
 **On this page** is a separate heading outline: on the right of wide screens,
 or a collapsible panel above the article on smaller screens. On phones, the
 **Menu** button opens the sidebar, including search; **Escape** or **Close menu**
-closes it and restores keyboard focus. There are no sequential Previous/Next
-controls. Every Markdown page retains its URL and is included once in the site
-tree and search index. Superseded model-card pages link to the published cards
-and to the original drafts in GitHub.
+closes it and restores keyboard focus. Earlier protocols, drafts and logs are
+available in the [GitHub documentation directory](https://github.com/RenormalizationTech/tuneLLM/tree/main/docs).
 
 Each tuning section starts with **Theoretical background**, before its
 workflow and result pages. The shared background under Start here specifies

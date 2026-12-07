@@ -11,23 +11,29 @@ from scripts.check_docs_site import check
 
 def context(tmp_path):
     folder = tmp_path/"docs"; folder.mkdir()
-    for name in ("index.md", "website.md", "project_tracks.md", "old_protocol.md"):
+    for name in ("index.md", "reproduce.md", "old_protocol.md"):
         (folder/name).write_text("# "+name+"\n")
     (tmp_path/"results").mkdir(); (tmp_path/"results/a.json").write_text("{}")
-    return docs.Context(tmp_path, folder, {"results/a.json"}, source=folder/"index.md")
+    return docs.Context(
+        tmp_path, folder, {"results/a.json", "docs/old_protocol.md"},
+        published=frozenset({"index.md", "reproduce.md"}), source=folder/"index.md",
+    )
 
 
-def test_all_pages_have_navigation_including_future_archives(tmp_path):
+def test_only_navigation_pages_publish(tmp_path, monkeypatch):
+    from mkdocs.structure.files import File, Files
+
     ctx = context(tmp_path)
-    (ctx.docs/"nested").mkdir(); (ctx.docs/"nested/future.md").write_text("# Future\n")
-    def leaves(value):
-        if isinstance(value, str): return [value]
-        if isinstance(value, list): return [p for x in value for p in leaves(x)]
-        return [p for x in value.values() for p in leaves(x)]
-    actual = leaves(docs.navigation(ctx.docs))
-    assert set(actual) == set(docs.document_hashes(ctx.docs)) and len(actual) == len(set(actual))
-    assert [list(group) for group in docs.navigation(ctx.docs)] == [["Start here"], ["Guides and references"], ["Research archive"]]
-    assert docs.navigation(ctx.docs)[0]["Start here"][0] == {"Overview": "index.md"}
+    monkeypatch.setattr(docs, "CONTEXT", ctx)
+    (ctx.docs/"assets").mkdir()
+    (ctx.docs/"assets/figure.svg").write_text("<svg />")
+    nav = [{"Start here": [{"Overview": "index.md"}, {"Reproduce": "reproduce.md"}]}]
+    assert list(docs.navigation_paths(nav)) == ["index.md", "reproduce.md"]
+    files = Files(File(path, str(ctx.docs), str(tmp_path/"site"), True)
+                  for path in ("index.md", "reproduce.md", "old_protocol.md", "assets/figure.svg"))
+    published = docs.on_files(files, None)
+    assert set(published.src_uris) == {"index.md", "reproduce.md", "assets/figure.svg"}
+    assert (ctx.docs/"old_protocol.md").is_file()
 
 
 def test_parsed_links_references_images_and_fences_preserve_source(tmp_path):
@@ -48,18 +54,22 @@ example = "[code](../results/a.json)"
 '''
     rendered = markdown.markdown(source, extensions=[docs.SiteLinksExtension(ctx), "fenced_code"])
     assert docs.REPO+"/blob/main/results/a.json#record" in rendered
-    assert 'href="old_protocol.md"' in rendered
-    assert 'href="website.md#local-only-references"' in rendered
+    assert docs.REPO+"/blob/main/docs/old_protocol.md" in rendered
+    assert 'href="reproduce.md#local-only-references"' in rendered
     assert '(local only)' in rendered and 'src="../data/private.png"' not in rendered
     assert '[code](../results/a.json)' in rendered and '[inline](../outputs/private.json)' in rendered
     assert docs.document_hashes(ctx.docs) == before
 
 
-def test_current_github_docs_links_and_source_line_links(tmp_path):
+def test_source_only_docs_keep_github_links_and_fragments(tmp_path):
     ctx = context(tmp_path)
-    assert docs.link_target(docs.REPO+"/blob/main/docs/old_protocol.md#heading", ctx) == ("old_protocol.md#heading", False)
-    url = docs.REPO+"/blob/main/docs/old_protocol.md#L12"
-    assert docs.link_target(url, ctx) == (url, False)
+    public = docs.REPO+"/blob/main/docs/reproduce.md?mode=read#heading"
+    assert docs.link_target(public, ctx) == ("reproduce.md?mode=read#heading", False)
+    archive = docs.REPO+"/blob/main/docs/old_protocol.md?mode=read#heading"
+    assert docs.link_target("old_protocol.md?mode=read#heading", ctx) == (archive, False)
+    assert docs.link_target(archive, ctx) == (archive, False)
+    source_line = docs.REPO+"/blob/main/docs/reproduce.md#L12"
+    assert docs.link_target(source_line, ctx) == (source_line, False)
 
 
 def test_tables_keep_semantics_inside_keyboard_scroll_region(tmp_path):
@@ -74,9 +84,12 @@ def test_tables_keep_semantics_inside_keyboard_scroll_region(tmp_path):
     assert region.find("table/tbody/tr/td").text == "Example"
 
 
-def test_tuning_sections_begin_with_their_theoretical_background():
+def test_public_navigation_prioritizes_theory_and_omits_maintainer_pages():
+    from mkdocs.config import load_config
+
     root = Path(__file__).resolve().parents[1]
-    nav = {group: entries for entry in docs.navigation(root/"docs") for group, entries in entry.items()}
+    entries = load_config(config_file=str(root/"mkdocs.yml")).nav
+    nav = {group: pages for entry in entries for group, pages in entry.items()}
     for group, file in {
         "Quantization": "quantization_foundations.md",
         "LoRA and QLoRA": "qlora_foundations.md",
@@ -84,38 +97,13 @@ def test_tuning_sections_begin_with_their_theoretical_background():
         "Trait steering": "trait_foundations.md",
     }.items():
         assert nav[group][0] == {"Theoretical background": file}
-        assert file in docs.CURRENT[group]  # Current theory must not receive archive banners.
-    assert "learning_foundations.md" in docs.CURRENT["Start here"]
-
-
-def test_archive_notice_is_build_only_and_current_pages_unchanged(tmp_path, monkeypatch):
-    from types import SimpleNamespace
-    ctx = context(tmp_path); before = docs.document_hashes(ctx.docs)
-    monkeypatch.setattr(docs, "CONTEXT", ctx)
-    page = SimpleNamespace(file=SimpleNamespace(abs_src_path=str(ctx.docs/"old_protocol.md"), src_uri="old_protocol.md"))
-    original = (ctx.docs/"old_protocol.md").read_text()
-    rendered = docs.on_page_markdown(original, page, None, None)
-    assert "Historical record" in rendered and "[current roadmap](project_tracks.md)" in rendered
-    assert rendered.endswith(original) and docs.document_hashes(ctx.docs) == before
-    page.file.src_uri = "index.md"; page.file.abs_src_path = str(ctx.docs/"index.md")
-    assert docs.on_page_markdown("# Current", page, None, None) == "# Current"
-
-
-def test_superseded_card_points_to_public_release_without_editing_source(tmp_path, monkeypatch):
-    from types import SimpleNamespace
-
-    ctx = context(tmp_path)
-    file = ctx.docs / "gemma4_qasper_hf_card_draft.md"
-    original = "# Gemma 4 31B QASPER QLoRA adapter\n\nOld release instructions."
-    file.write_text(original)
-    monkeypatch.setattr(docs, "CONTEXT", ctx)
-    page = SimpleNamespace(file=SimpleNamespace(abs_src_path=str(file), src_uri=file.name))
-    rendered = docs.on_page_markdown(original, page, None, None)
-    assert rendered.startswith("# Archived Gemma 4 QASPER model card draft")
-    assert "../releases/Gemma-4-31B-tuneLLM-QASPER-QLoRA/README.md" in rendered
-    assert f"{docs.REPO}/blob/main/docs/{file.name}#L1" in rendered
-    assert "Old release instructions." not in rendered
-    assert file.read_text() == original
+    assert {"Theoretical background": "learning_foundations.md"} in nav["Start here"]
+    assert "Research archive" not in nav
+    published = list(docs.navigation_paths(entries))
+    assert len(published) == len(set(published))
+    for maintainer in ("website.md", "file_organization.md"):
+        assert (root/"docs"/maintainer).is_file()
+        assert maintainer not in published
 
 
 def test_math_and_mermaid_fences_render_without_touching_examples():

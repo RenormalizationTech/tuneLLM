@@ -7,6 +7,41 @@ edit_uri: blob/main/docs/
 docs_dir: docs
 exclude_docs: |
   /theme/
+nav:
+  - Start here:
+      - Overview: index.md
+      - Short demonstration: short_demonstration.md
+      - Results and examples: showcase.md
+      - Reproduce: reproduce.md
+      - Project status: project_tracks.md
+      - Theoretical background: learning_foundations.md
+  - Quantization:
+      - Theoretical background: quantization_foundations.md
+      - 27B NF4 and Q4_K_M: qwen38_quantization_results.md
+      - 4B measurements: benchmark_summary.md
+  - LoRA and QLoRA:
+      - Theoretical background: qlora_foundations.md
+      - 27B QASPER and PRL adapters: qwen38_qlora_results.md
+      - Gemma 4 31B QASPER: gemma4_qasper_results.md
+      - 4B physics results: physics_prl_execution.md
+      - Model workflow: model_workflow.md
+  - Refusal steering:
+      - Theoretical background: refusal_foundations.md
+      - Applied methods: activation_steering_methods.md
+      - 7B results: refusal_7b_transfer_execution.md
+      - XSTest baseline: xstest_baseline_execution.md
+      - Reproducibility review: refusal_reproducibility_review.md
+  - Trait steering:
+      - Theoretical background: trait_foundations.md
+      - Results and controls: steering_reference.md
+      - 27B sarcasm results: qwen38_sarcasm_results.md
+      - 27B GCAD implementation: qwen38_sarcasm_gcad_guide.md
+      - Use the 27B controls: qwen38_sarcasm_release.md
+      - Profanity: profanity_controller_workflow.md
+      - Sarcasm: sarcasm_controller_workflow.md
+      - Joint controls: gcad_and_combined_control.md
+      - Literature workflow: persona_literature_workflow.md
+  - References: references.md
 site_dir: outputs/docs-site-01/site
 use_directory_urls: true
 theme:

@@ -11,6 +11,25 @@ The [trait results](steering_reference.md) and
 [GCAD implementation discussion](gcad_and_combined_control.md) connect these
 operators to the measured experiments.
 
+## How we applied these methods
+
+- **Persona Vectors-style addition.** The early Qwen3-4B studies contrasted
+  response-token activations from matched styled and plain answers. Their
+  [method records](persona_literature_workflow.md#consolidated-method-contracts)
+  explain how those contrasts were adapted and evaluated.
+- **Fixed projection targeting and SAPS.** The Mistral comparison tested
+  sarcastic rewriting. Fixed targeting uses one reference activation to
+  calculate an edit. SAPS recalculates the edit from the current activation as
+  generation proceeds. The [measured comparison](steering_reference.md#method-distinction)
+  reports the tradeoff between sarcasm and preserving meaning.
+- **GCAD.** The Qwen studies fitted attention-output contrasts from matched
+  prompts and used a token-dependent gate to scale the added contrast. The
+  [7B results](steering_reference.md) cover separate profanity, impoliteness and
+  sarcasm controls. The [27B follow-up](qwen38_sarcasm_results.md) used prompted
+  and random-direction comparisons and replayed the same tokens to measure how
+  instruction-induced changes aligned with the fitted contrast. It produced
+  stronger sarcasm alongside lower coherence.
+
 ## A direction and a target coordinate
 
 Let \(h_i^+\) and \(h_i^-\) be styled and plain activations for matched inputs.

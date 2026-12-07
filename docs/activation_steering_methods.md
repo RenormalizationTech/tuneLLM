@@ -1,13 +1,15 @@
-# How the two refusal-steering approaches work
+# Refusal-steering methods and experiments
 
 [Refusal-steering background](refusal_foundations.md) defines contrastive
 directions, coefficient units, projection geometry and
 the distinction between a mechanical intervention and a behavioral claim.
 
-This explains the two intervention families used in run 03. Both alter
-activations during inference on the unmodified upstream BF16 Qwen3-4B
-checkpoint. No LoRA adapter was loaded, no gradient update was performed, and
-no model weights were edited.
+The 4B study compared two edits to a model's internal activations during
+inference. **Fixed subtraction** applies the same displacement to each affected
+activation. **Projection removal** removes the component already present along
+the fitted direction, so the edit depends on the activation at each position.
+Both methods leave the model weights fixed. The derivations below use the 4B
+experiment. See [7B transfer](#transfer-to-qwen25-7b) for the follow-up.
 
 ## Shared setup and notation
 
@@ -236,3 +238,18 @@ See the [execution record](refusal_reduction_execution.md),
 [stored-output diagnostic protocol](refusal_output_diagnosis_protocol.md).
 The diagnosis preserves the original results and determines what uncertainty
 a future study should address.
+
+## Transfer to Qwen2.5-7B
+
+The [7B study](refusal_7b_transfer_execution.md) repeated the comparison on a
+different model. It fitted a new direction using the same contrastive prompts
+and sampled the activation at the last prompt position. It transferred the
+single-block edit to a matching relative depth and compared it with projection
+removal across all blocks. Both interventions affected every forwarded token.
+
+The initial comparison and a weaker subtraction setting each missed a
+prespecified criterion. A separate diagnostic found two useful responses among
+13 selected benign cases that the baseline had refused, with one repetitive
+output elsewhere in the set. The [experimental release](../releases/qwen2.5-7b-refusal-steering-experiment/README.md)
+documents that case-level result. Its runtime uses the separately downloaded
+base model.
