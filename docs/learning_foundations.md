@@ -216,7 +216,7 @@ Our PRL result illustrates the distinction: lower development
 (checkpoint-selection-set) NLL and higher final reference
 overlap accompanied worse blinded AI preference. Our QASPER result improved
 the registered answer and evidence metrics. See the
-[completed comparison](showcase.md#qwen38-27b-portfolio-summary).
+[completed comparison](showcase.md#qwen38-27b-quantization-and-qlora).
 
 For paired scores \(s_i^{\rm adapter},s_i^{\rm base}\),
 

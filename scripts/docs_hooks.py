@@ -31,7 +31,7 @@ NAV_LABELS = {
     "qlora_foundations.md": "Theoretical background",
     "refusal_foundations.md": "Theoretical background",
     "trait_foundations.md": "Theoretical background",
-    "index.md": "Overview", "showcase.md": "Results and portfolio",
+    "index.md": "Overview", "showcase.md": "Results and examples",
     "short_demonstration.md": "Short demonstration",
     "qwen38_quantization_results.md": "27B NF4 and Q4_K_M",
     "qwen38_qlora_results.md": "27B QASPER and PRL adapters",
@@ -185,8 +185,7 @@ def on_page_markdown(markdown, page, config, files):
     current = {name for names in CURRENT.values() for name in names}
     if page.file.src_uri not in current:
         roadmap = os.path.relpath(CONTEXT.docs/"project_tracks.md", CONTEXT.source.parent).replace(os.sep, "/")
-        return ("> **Historical record.** This archived page preserves the experiment's original wording, "
-                "including plans and status statements from that time. See the "
+        return ("> **Historical record.** This page documents earlier plans, decisions or outcomes. See the "
                 f"[current roadmap]({roadmap}) for present priorities and outcomes.\n\n"+markdown)
     return markdown
 

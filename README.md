@@ -2,10 +2,10 @@
 
 [Documentation website](https://renormalizationtech.github.io/tuneLLM/) ·
 [Hugging Face artifacts](https://huggingface.co/RenormalizationTech) ·
-[Figure and saved examples](docs/showcase.md) · [Reproduce](docs/reproduce.md) ·
+[Results and examples](docs/showcase.md) · [Reproduce](docs/reproduce.md) ·
 [References](docs/references.md)
 
-A reproducible LLM research portfolio covering **quantization, LoRA/QLoRA,
+A reproducible LLM research project covering **quantization, LoRA/QLoRA,
 refusal steering and trait steering**. Experiments on Qwen3-4B and
 Qwen2.5-7B-Instruct examine compression, adaptation and inference-time behavior
 control, with explicit baselines and response-quality measurements. Mistral-7B-Instruct-v0.1
@@ -16,17 +16,14 @@ retention checks; its [results and format-compliance limits](docs/gemma4_qasper_
 are reported separately from the Qwen work. The [public Gemma adapter](releases/Gemma-4-31B-tuneLLM-QASPER-QLoRA/README.md)
 includes its tested local inference helper and independent package verification.
 
-The goal is to demonstrate practical LLM research: implement methods, reproduce
-results, compare alternatives and explain limitations. Positive effects, failed
-transfers and quality tradeoffs are all retained. This is an experimental
-portfolio; the results do not establish production-ready behavioral controls.
+The studies measure how compression, adaptation and steering affect task
+performance and response quality. The results include successful adaptations,
+failed transfers and quality tradeoffs. The released steering controls are
+experimental.
 
-- Implemented model compression, domain-text QLoRA and activation interventions
-  with pinned checkpoints, baseline comparisons and saved artifacts.
-- Measured how stronger refusal/style steering can trade useful or coherent
-  answers for a larger behavioral effect.
-- Preserved unsuccessful transfers and quality failures alongside positive
-  case-level findings, rather than selecting only successful outcomes.
+The workflows use pinned checkpoints, fixed baseline comparisons and saved
+artifacts. The steering studies compare the size of a behavioral change with
+its cost to response usefulness or coherence.
 
 ## Results at a glance
 
@@ -199,8 +196,8 @@ are deferred.
 The [27B closeout report](results/qwen38_science_summary_01.json) records all four
 public releases, final outcomes and settled budgets. The results and release
 cards include reproduction and verification evidence. The
-[portfolio summary](docs/showcase.md#qwen38-27b-portfolio-summary) includes CV
-bullets and interview wording grounded in these results. See
+[27B research summary](docs/showcase.md#qwen38-27b-quantization-and-qlora)
+reports the main findings and limitations. See
 [workspace maintenance](docs/workspace_maintenance.md) for the scoped cache
 cleanup and retained experiment evidence.
 
@@ -233,7 +230,7 @@ not current task lists. Start new work from the roadmap and reproduction guide.
 
 **Project ownership:** the project owner directs the research questions,
 model/method priorities and scope, reviews result interpretation, and decides
-which demonstrations and releases serve the portfolio goal. Codex wrote and
+which demonstrations to document and which artifacts to release. Codex wrote and
 executed the implementation and experimental runs under the owner's direction;
 Claude supplied scientific review and the disclosed AI-judge evaluations.
 This is an AI-assisted research project applying existing methods.

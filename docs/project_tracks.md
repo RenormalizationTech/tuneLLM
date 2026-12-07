@@ -1,16 +1,16 @@
 # Project status and next steps
 
 Updated 2026-11-20. This is the current roadmap. The
-[earlier roadmap](project_tracks_history.md) preserves previous plans and status
-statements; frozen protocols and results retain their original conclusions.
+[earlier roadmap](project_tracks_history.md) records previous plans and status
+statements. Registered protocols and final reports document each experiment.
 
-## Portfolio objective and next steps (2026-11-16)
+<span id="portfolio-objective-and-next-steps-2026-11-16"></span>
 
-The goal is a CV/job-search portfolio demonstrating practical LLM research in
-**quantization, LoRA/QLoRA, refusal steering and trait steering**. Keep the scope
-bounded: implemented methods, reproducible evidence and clear limitations matter
-more than positive results on every experiment. ARA, broad sweeps and production
-controllers are deferred.
+## Research scope
+
+The project studies **quantization, LoRA/QLoRA, refusal steering and trait
+steering** through bounded experiments with fixed comparisons and documented
+limitations. ARA, broad sweeps and production controllers are deferred.
 
 ## Completed work
 
@@ -20,8 +20,8 @@ without requiring a GPU. The [Gemma 4 31B QASPER study](gemma4_qasper_results.md
 is complete: the adapter passes every registered task and retention gate.
 Lenient Answer F1 improved from 0.334 to 0.640; the strict baseline was a format
 floor. The [public adapter](../releases/Gemma-4-31B-tuneLLM-QASPER-QLoRA/README.md) has completed
-independent package verification. **The Gemma showcase is complete. Gemma PRL
-was dropped by the project owner; no further Gemma study is planned.**
+independent package verification. The recorded QASPER comparison completes the
+planned Gemma work. The proposed Gemma PRL study was dropped.
 
 | Track | Status and evidence |
 | --- | --- |
@@ -29,7 +29,7 @@ was dropped by the project owner; no further Gemma study is planned.**
 | Physics QLoRA | Published adapter; held-out paper NLL 1.975 → 1.734, numeric GSM8K 117/128 → 111/128 and strict-format correct 97/128 → 106/128. [Execution record](physics_prl_execution.md). Writing-quality improvement is unestablished. |
 | Refusal steering | 4B and 7B interventions implemented and compared. Fixed-workflow decisions remain null under their original gates. A separate 13-case 7B diagnostic rescued two useful benign answers, with one repetitive output. The [experimental package is published](../releases/qwen2.5-7b-refusal-steering-experiment/README.md); no general benign-only controller is validated. |
 | Trait steering | Individual GCAD/SAPS references show model-specific effects with quality costs. The joint 7B study qualified 0/5 combined candidates. [Consolidated evidence](steering_reference.md) and [joint-control discussion](gcad_and_combined_control.md). |
-| Portfolio presentation | Public GitHub, eleven HF cards, saved examples, a results figure, [reproduction guidance](reproduce.md) and the [live documentation site](https://renormalizationtech.github.io/tuneLLM/). |
+| Documentation and releases | Public source, eleven Hugging Face model cards, [results and examples](showcase.md), and [reproduction guidance](reproduce.md). |
 | 27B initial NF4 smoke | Official text-only checkpoint loaded, saved and reloaded. Two short prompts replayed exact tokens. The strict one-step cached/full-prefix logit comparison failed; this remains a limitation. [Execution record](../results/qwen38_27b_nf4_execution_01.json). |
 
 The 7B refusal package contains an inference-time direction and runtime, not new
@@ -132,9 +132,8 @@ exactly; the base came from the earlier pinned anonymous-download cache and was
 re-hashed. All five planned Qwen3.8 packages are public and verified. The
 [final project closeout](../results/qwen38_project_closeout_02.json) records the
 release revisions, unchanged scientific outcomes and completed verification.
-The existing
-[portfolio summary](showcase.md#qwen38-27b-portfolio-summary) provides CV bullets
-and interview wording using completed results.
+The [27B research summary](showcase.md#qwen38-27b-quantization-and-qlora)
+reports the main findings and limitations.
 
 The [27B closeout report](../results/qwen38_science_summary_01.json) binds all
 four public revisions, final outcomes, limitations and settled GPU budgets.
@@ -158,6 +157,5 @@ no additional model or judge run is scheduled.
 - [Repository layout](../README.md#repository-layout): directory purposes and entry points.
 - [Earlier roadmap](project_tracks_history.md) and [planning log](../plan.md): historical decisions.
 
-Do not delete failed runs or rewrite registered acceptance decisions to tidy the
-portfolio. Historical private/unpublished labels describe their original time;
-current visibility and publication status are recorded in the release index.
+The experiment records include failed runs and the original acceptance decisions.
+The release index records current publication status.

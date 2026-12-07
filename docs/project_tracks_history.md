@@ -1,13 +1,14 @@
 # Project tracks and future persona steering
 
-Scope clarification from the user, 2026-11-14; discussed with Claude before
-updating the roadmap. This is the current project map. Historical protocols
-and results continue to describe the experiments as registered.
+This earlier roadmap records the November 2026 scope decisions. The
+[current project status](project_tracks.md) lists completed and deferred studies.
 
-## Portfolio objective and next steps (2026-11-16)
+<span id="portfolio-objective-and-next-steps-2026-11-16"></span>
 
-**Public showcase polish is complete locally:** the README now links a measured
-figure, saved examples, references, third-party notices and a reproduction guide.
+## Documentation, reproduction and study scope (2026-11-16)
+
+The public README links a results figure, saved examples, references,
+third-party notices and a reproduction guide.
 The portable CPU profile passed 47 tests in a fresh environment and a clean
 checkout; the small published refusal bundle passed anonymous file verification
 and an offline CPU check. Historical research tests remain opt-in and require
@@ -16,29 +17,12 @@ GitHub is now public. The subsequent HF-card polish and five-card local release
 index are recorded in [the publication receipt](../results/huggingface_card_polish_02.json).
 No new model experiment accompanied either documentation pass.
 
-The user's high-level goal is a CV/job-search project demonstrating LLM research
-ability across quantization, LoRA/QLoRA, refusal steering and trait steering.
-Keep the work proportionate to that goal; successful production controllers,
-novel methods and positive outcomes on every experiment are not required.
-ARA is explicitly deferred. Existing studies cover the four-topic portfolio;
-the user subsequently selected the bounded 27B extension below. Broad method
-expansion and sweeps are not scheduled.
-This clarification supersedes older pending-expansion language in the roadmap.
-
-The portfolio preparation uses existing evidence:
-
-1. Condense the README into a portfolio overview with one results table covering
-   the four areas and links to the underlying records and public artifacts.
-2. Select a small set of saved baseline/intervention examples and make one
-   compact figure summarizing measured effects and quality tradeoffs.
-3. Document the shortest reproduction path for each area using existing scripts,
-   configs and environments; check commands and links without rerunning studies.
-4. Draft evidence-based CV bullets and a short interview narrative distinguishing
-   implemented methods, measured findings and limitations.
-
-Preserve frozen protocols, results, acceptance decisions and artifact hashes.
-New work should serve a concrete portfolio question rather than extend the
-research by default.
+The existing studies covered quantization, LoRA/QLoRA, refusal steering and trait
+steering. The documentation pass summarized their measured effects and quality
+tradeoffs using saved examples and pointed readers to existing scripts, configs,
+environments and artifacts for reproduction. The next experiment was the bounded
+27B extension described below. ARA, broad method expansion, parameter sweeps and
+production controllers were deferred at this stage.
 
 ### Latest selected scope: publication, documentation, then 27B
 
@@ -48,8 +32,7 @@ decisions and distinguish the released case-level demonstration from a reliable
 controller. No 7B retuning or new evaluation is part of publication.
 The release is now [public](https://huggingface.co/RenormalizationTech/qwen2.5-7b-refusal-steering-experiment)
 with [anonymous pinned-file and CPU-load verification](../results/refusal_7b_huggingface_publication_01.json).
-The release index and portfolio documentation receipt supersede older unpublished
-status language below.
+The release index and publication receipt record the newer publication status.
 
 The selected larger-model candidate is **Qwen/Qwen3.8-27B**, with three bounded
 exercises: quantization, sarcasm steering and QLoRA. Sarcasm replaces refusal as

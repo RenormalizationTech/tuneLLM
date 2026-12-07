@@ -6,17 +6,17 @@
 
 ## 1. Project Objective
 
-The public-showcase polish is implemented: figure/examples, references and license
-scope, portable CPU tests/CI, pinned artifact setup and separate 27B requirements.
+The public documentation update added a results figure and saved examples,
+references and license scope, portable CPU tests and CI, pinned artifact setup
+and separate 27B requirements.
 See the [polish record](results/public_readiness_polish_01.json) and
 [reproduction guide](docs/reproduce.md). GitHub is now public. Original
 experimental decisions and frozen records are unchanged.
 
-**Current user priority (2026-11-16):** present the completed quantization,
-LoRA/QLoRA, refusal-steering and trait-steering work as a credible LLM research
-portfolio for a CV and job applications. Avoid overengineering. ARA is deferred;
-production-ready controllers and broad sweeps are not required. The user then
-selected publication of the 7B refusal demonstration and GitHub/HF documentation,
+**Scope at 2026-11-16:** document the methods, findings and reproduction paths
+for the completed quantization, LoRA/QLoRA, refusal-steering and trait-steering
+work. ARA, production controllers and broad sweeps were deferred. The next
+steps were publication of the 7B refusal demonstration and GitHub/HF documentation,
 followed by a bounded **Qwen3.8-27B quantization, sarcasm-steering and QLoRA**
 extension. Sarcasm, not refusal, is the 27B behavioral target. Reuse the existing
 physics corpus for one short QLoRA exercise; verify hybrid-model compatibility
@@ -25,8 +25,8 @@ completed on one A6000 with exact token replay on two prompts. A strict
 cached/full-prefix numerical check failed and remains a documented caveat;
 sarcasm, quality benchmarking and QLoRA training have not started. See the
 [27B execution record](results/qwen38_27b_nf4_execution_01.json).
-The next phase is portfolio presentation and reproduction guidance, as recorded
-in [the current project map](docs/project_tracks.md#portfolio-objective-and-next-steps-2026-11-16).
+See the [current roadmap](docs/project_tracks.md#research-scope) for the present
+research scope.
 This clarification takes precedence over historical expansion plans below;
 experimental records and registered conclusions remain unchanged.
 

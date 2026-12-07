@@ -1,4 +1,4 @@
-site_name: tuneLLM research portfolio
+site_name: tuneLLM research documentation
 site_description: Quantization, LoRA/QLoRA and activation-steering experiments, with measured limitations.
 site_url: https://renormalizationtech.github.io/tuneLLM/
 repo_url: https://github.com/RenormalizationTech/tuneLLM

@@ -1,7 +1,7 @@
 # Results and research records
 
 These files record completed runs and decisions. Start with the
-[portfolio overview](../README.md#results-at-a-glance) and
+[results overview](../README.md#results-at-a-glance) and
 [saved examples](../docs/showcase.md), then follow the relevant source record.
 
 | Location | Contents |

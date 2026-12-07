@@ -2,7 +2,7 @@
 
 **Quantization, LoRA/QLoRA and activation steering of open-source language models.**
 
-tuneLLM is an AI-assisted research portfolio studying compression, domain
+tuneLLM is an AI-assisted research project studying compression, domain
 adaptation, refusal and written traits. The experiments compare interventions
 against fixed baselines and report quality costs, unsuccessful transfers and
 retained experimental references together.
@@ -12,7 +12,7 @@ retained experimental references together.
 | Destination | Contents |
 | --- | --- |
 | [Short demonstration](short_demonstration.md) | A four-minute recorded comparison of QASPER adaptation and tunable sarcasm; no GPU needed. |
-| [Results and portfolio](showcase.md) | Main findings, CV bullets, interview summary and saved examples. |
+| [Results and examples](showcase.md) | Main findings, study limitations and saved responses. |
 | Quantization | [4B measurements](benchmark_summary.md) and [27B NF4/Q4_K_M results](qwen38_quantization_results.md). |
 | LoRA and QLoRA | [4B physics results](physics_prl_execution.md), [27B QASPER/PRL adapters](qwen38_qlora_results.md), and [Gemma 4 31B QASPER](gemma4_qasper_results.md). |
 | [Release catalog](../releases/README.md) | All eleven public packages, model cards and pinned Hugging Face revisions. |
@@ -88,8 +88,9 @@ completed scope and unchanged outcomes.
 The separate [Gemma 4 31B QASPER study](gemma4_qasper_results.md) is complete and
 passes its registered task and retention gates. Lenient Answer F1 improved from
 0.334 to 0.640; the strict baseline was a format floor. Its [public adapter](../releases/Gemma-4-31B-tuneLLM-QASPER-QLoRA/README.md)
-has completed independent package verification. The Gemma showcase is complete;
-Gemma PRL was dropped from the project agenda.
+has completed independent package verification. The planned Gemma work ended
+with the [recorded QASPER comparison](short_demonstration.md#gemma-qasper-the-same-recorded-question).
+The proposed Gemma PRL study was dropped.
 
 All Markdown documents under `docs/` are available through this site. Protocols,
 closeouts and execution notes preserve their historical decisions and wording;

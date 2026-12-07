@@ -58,11 +58,9 @@ experimental status or acceptance decision.
 
 Each tuning section starts with **Theoretical background**, before its
 workflow and result pages. The shared background under Start here specifies
-notation, objectives and evaluation principles. These pages present analytical
-notes, numerical illustrations and primary references in the context of the
-research portfolio. Results and releases precede the shared theory page in the
-overview navigation; existing page URLs are retained. Frozen experiment records
-keep their original conclusions.
+notation, objectives and evaluation principles. The background pages include
+analytical notes, numerical examples and primary references. Results and releases
+precede the shared theory page in the overview navigation.
 
 Put a blank line between consecutive display-math blocks. Otherwise Markdown
 can treat both equations as prose before MathJax sees them. The site checker

@@ -1,4 +1,4 @@
-# Reproduce the public portfolio
+# Reproduce the experiments
 
 The repository contains research code and compact historical results. Raw runs,
 judge journals, downloaded author code, model weights and some licensed prepared

@@ -1,10 +1,9 @@
-# Results and example responses
+# Results and examples
 
-The portfolio covers quantization, QLoRA and activation steering. The completed
-27B study improved scientific question answering on its fixed subset, while
-physics abstract adaptation failed the writing-quality gates. Earlier activation
-studies show measurable style/refusal changes alongside usefulness and coherence
-costs. Fixed baselines and unsuccessful settings are retained throughout.
+QLoRA improved scientific question answering on fixed QASPER subsets for Qwen
+and Gemma. Qwen physics abstract adaptation failed its writing-quality gates.
+Activation steering changed style and refusal behavior, with measured costs to
+usefulness or coherence in some settings.
 
 ## Gemma 4 31B QASPER
 
@@ -30,11 +29,18 @@ a fresh anonymous adapter download, exact 820-tensor reload, 11 logit/token cell
 and 7 saved-row replays. The pinned Google base cache was reused and hash-verified;
 these checks did not add quality measurements. See the [local-use guide](gemma4_qasper_results.md#use-the-adapter).
 
-## Qwen3.8-27B portfolio summary
+<span id="qwen38-27b-portfolio-summary"></span>
 
-Built and evaluated two independent QLoRA adapters on a saved NF4 base, and
-published four verified Hugging Face packages: NF4, Q4_K_M GGUF, QASPER QA and
-an experimental PRL abstract adapter. The bounded study used **24.44 GPU-hours**.
+## Qwen3.8-27B quantization and QLoRA
+
+Two independent QLoRA adapters were trained from the same saved NF4 base, one
+for scientific question answering and one for physics abstracts. Each used one
+training configuration, fixed data splits and checkpoint selection by minimum
+development response loss. Evaluation used task baselines and fixed checks for
+regression on general tasks. The quantization and adaptation study used
+**24.44 GPU-hours** and released four Hugging Face packages with pinned runtimes
+and documented data provenance: the NF4 and Q4_K_M GGUF bases and the QASPER
+and experimental PRL adapters.
 
 | Evaluation | Result | Interpretation |
 | --- | --- | --- |
@@ -42,66 +48,42 @@ an experimental PRL abstract adapter. The bounded study used **24.44 GPU-hours**
 | PRL-associated abstracts, 40 fresh-to-project papers | Adapter preference **0.175**, 95% paper-bootstrap CI **[0.075, 0.2875]**, from two blinded AI passes per paper | Quality gates failed despite lower development loss and higher reference overlap. Retention passed; the unadapted base is preferred. |
 | Public artifact verification | All four pinned packages passed anonymous full-file hash checks and GPU reload checks; both adapters restored the selected tensors exactly | Functional and artifact-integrity checks, separate from the task-quality evaluations. |
 
-Evidence: [combined closeout](../results/qwen38_science_summary_01.json),
+### Scope and limitations
+
+The QASPER baseline reached its original time cap after 395 of 403 questions.
+A prospective amendment allowed one evaluation of each of the eight remaining
+questions. In the PRL comparison, the same AI reviews produced the preference
+and support judgments, so those measures are correlated. The study used no human
+review. The original strict numerical cache-equivalence check failed and the
+difference remains unresolved. The NF4 study had no same-backend BF16
+Transformers control.
+
+See the [QLoRA methods and results](qwen38_qlora_results.md),
+[quantization measurements](qwen38_quantization_results.md),
+[combined closeout](../results/qwen38_science_summary_01.json),
 [QASPER final report](../results/qwen38_qasper_final_01.json),
 [PRL final report](../results/qwen38_prl_final_01.json), and
 [public release index](../releases/README.md).
-
-### CV bullets
-
-- Built a reproducible 27B quantization and QLoRA workflow with fixed data splits,
-  development-only checkpoint selection, task/prompt controls and retention gates;
-  completed the bounded study in 24.44 GPU-hours.
-- Improved QASPER Answer F1 from 0.567 with a development-selected prompt to
-  0.690 with QLoRA on a fixed 309-question primary subset; the paired
-  paper-bootstrap interval for the improvement was [0.083, 0.165].
-- Published four Hugging Face packages with pinned runtimes, data provenance,
-  anonymous hash verification and GPU reload evidence; documented a negative
-  physics-abstract result where lower loss did not establish better writing.
-
-### Interview summary
-
-“I built a bounded 27B study to compare quantized inference and task-specific
-QLoRA. I trained separate scientific-QA and physics-abstract adapters with one
-configuration each, selected checkpoints on development loss, and evaluated
-them against task and prompt baselines. The QA adapter improved Answer F1 from
-0.567 for the selected prompt to 0.690 on our fixed primary subset and passed
-retention gates. The abstract adapter reduced loss but lost the blinded AI
-preference comparison, so I published it as an experimental negative result.
-I kept both outcomes, the failed checks and the resource accounting visible,
-and verified that all four public artifacts could be downloaded and reloaded.”
-
-Scope to retain when presenting these results: QASPER used a custom subset;
-PRL judgments are AI-based and correlated, not human validation. The QASPER
-baseline hit its original phase cap after 395 questions; eight previously
-unevaluated questions were completed once under a prospective amendment.
-The original strict numerical cache-equivalence failure remains unresolved.
-There is no same-backend BF16 Transformers control for NF4. The separate
-27B sarcasm study has also closed, as described below; its 3.44 GPU-hours
-are additional to the 24.44-hour quantization/QLoRA ledger.
 
 ## Qwen3.8-27B sarcasm: active intervention, development null
 
 ![27B sarcasm and coherence development results](assets/qwen38_sarcasm.svg)
 
 A fresh GCAD bank from 90 eligible pairs was applied at six full-attention
-sites in the hybrid NF4 model. Mechanics passed and both strengths changed
-every baseline answer, but development sarcasm stayed at **0.00 / 0.19** for
-coefficients 1/2, versus **0.00** baseline and **69.22** prompted. Neither
-strength produced an answer scoring at least 50; the registered minimum was
-eight. Coherence stayed near baseline. The fixed study therefore closed
-without final evaluation or a retained controller.
+sites in the hybrid NF4 model. Attention-gate and cache-hook checks passed, and
+both strengths changed every baseline answer. Development sarcasm stayed at
+**0.00 / 0.19** for coefficients 1/2, versus **0.00** baseline and **69.22**
+prompted. Neither strength produced an answer scoring at least 50. The
+registered minimum was eight such answers. Coherence stayed near baseline.
+The study closed without final evaluation
+or a retained controller. It used **3.44 GPU-hours**, accounted for separately
+from the quantization and QLoRA study.
 
 The effect-versus-dose question is unresolved: realized shift energy was not
 recorded, and no higher strength was tested within that study. Elicitation and development texts
 were mostly capped. [Scope, measured counts and limitations](qwen38_sarcasm_execution.md),
 [authoritative result](../results/qwen38_sarcasm_01.json), and
 [figure data/provenance](assets/qwen38_sarcasm.json).
-
-CV wording: “Ported GCAD to the full-attention subset of a hybrid 27B NF4
-model, verified attention-gate and cache-hook mechanics, and completed a
-pre-registered negative transfer study in 3.44 GPU-hours with fixed quality
-gates and a strong prompting reference.”
 
 ## 27B follow-up: strong sarcasm with a quality cost
 
@@ -111,10 +93,8 @@ No strength passes all gates: b8 misses the baseline-minus-20 coherence threshol
 
 The [tunable experimental package](qwen38_sarcasm_release.md) is now published,
 with exact local/public isolated GPU replay verification. It ships a bank and
-runtime referencing the existing NF4 base, with strength 0–16 and an owner-chosen
-demonstration default of 8; no quality-preserving controller is validated.
-
-CV wording: “Instrumented GCAD shift telemetry and fixed-token activation replay on a hybrid 27B NF4 model; measured an exploratory sarcasm/coherence tradeoff under frozen gates and random-direction controls.”
+runtime referencing the existing NF4 base, with a strength range of 0–16. The
+experimental demonstration default is 8, which failed the coherence gate.
 
 ## Refusal reduction and answer quality
 
