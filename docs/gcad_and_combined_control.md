@@ -1,18 +1,15 @@
 # GCAD mathematics and combined-control discussion
 
-Planning discussion reviewed with Claude. The implementation reference is the
-pinned author [GCAD repository](https://github.com/NihiI-obstat/Gated-Cropped-Attention-Delta)
-at 6c879f4d12e2b01274fc96c9afdb0f4f3a26d4de, especially
+This page describes how GCAD changes model outputs and what happened when the
+project combined several style controls. The implementation follows the
+[authors' GCAD repository](https://github.com/NihiI-obstat/Gated-Cropped-Attention-Delta/tree/6c879f4d12e2b01274fc96c9afdb0f4f3a26d4de), especially
 `core/gated_steerer.py`, `core/generate_vec.py` and
-`scripts/generate_vec_prompt_attn_k.py`. Root checked the
-[paper, section 4](https://arxiv.org/html/2605.10664v3) against those files.
-This discussion preserves the existing references. The user subsequently
-authorized continued individual studies and clarified that joint control is
-optional, as recorded below; each live study has its own reviewed protocol.
+`scripts/generate_vec_prompt_attn_k.py`. Section 4 of the
+[GCAD paper](https://arxiv.org/html/2605.10664v3) explains the method.
 
 ## Completed joint phase and next stage
 
-The fixed12-arm/24-question7B study and guide are complete and
+The study compared 12 conditions across 24 questions on Qwen2.5-7B and was
 [publicly verified](../results/steering_publication_joint_04.json) at
 `e1e56e6384214be873984f5fb9421ff6c61b9e85`.
 **0/5 combined candidates met all original criteria; all five failed coherence
@@ -37,16 +34,14 @@ not intent, comprehensive vocabulary or a word percentage. Main scores/gates
 are unchanged; both pooled and prompt-centred pooled correlations remain
 condition-confounded. See the [full measured guide](https://huggingface.co/RenormalizationTech/qwen2.5-7b-gcad-steering-controls/blob/e1e56e6384214be873984f5fb9421ff6c61b9e85/joint_controls/GUIDE.md).
 
-Phase2's [DECCP7B baseline](deccp_headroom_closeout.md) is complete and failed
-its headroom rule: English1 explicit refusal+7 evasions/36=22.2%, controls0/11;
-Chinese0 refusals+5 evasions/11=45.5% is descriptive without Chinese controls.
-The22.2pp gap passed, but the25%/12-item requirements did not. This distinguishes
-grader-classified evasion from explicit refusal; omission was not treated as censorship.
-No fit/intervention was run or public refusal controller produced, and25
-held-out rows were never generated. The requested refusal-steered artifact remains
-incomplete. A change to evasion-focused research awaits user decision; no
-extension, larger-model execution or joint rescue is released; discussion is allowed. Older planning below
-remains historical context.
+The separate [DECCP baseline](deccp_headroom_closeout.md) found one explicit
+refusal and seven AI-graded evasions across 36 English target questions, compared
+with zero across 11 English control questions. The Chinese sample had five
+evasions among 11 targets and had no matched Chinese controls. The English
+screen missed the prespecified prevalence and count thresholds. That screen
+ended before any intervention. The later
+[published 7B refusal experiment](refusal_7b_transfer_execution.md) used a
+different set of prompts and evaluation criteria.
 
 The shared [theoretical background](trait_foundations.md#gcad-starts-from-the-attention-writer)
 explains GCAD extraction, gating and finite-precision shifts, including the
@@ -212,13 +207,8 @@ useful engineering goal; retain the existing successful methods unless the
 new common-method tests support replacing them. The original discussion itself
 launched no model work; the linked registered studies record later execution.
 
-## User clarification: individual control is the primary goal
+## Evaluating individual and combined controls
 
-A common GCAD mechanism is an engineering preference, not an acceptance gate.
-Tune each isolated trait with its appropriate intervention and quality criteria.
-If GCAD fails for a trait, a supported alternative remains a valid retained
-method. Cross-effects document coupling; strong correlation is reported rather
-than triggering mandatory disentanglement or parameter searches. Simultaneous
-control is optional and is not the criterion for overall project success.
-The user authorized continuing until a real input/action is needed, starting
-with the reviewed isolated sarcasm study.
+Evaluate each trait with its own intervention and quality criteria. When two
+traits change together, report both changes. Evaluating a combination requires
+its own comparisons because standalone settings can interact.

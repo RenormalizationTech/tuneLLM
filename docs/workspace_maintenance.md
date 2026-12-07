@@ -1,6 +1,6 @@
 # Local artifacts and workspace maintenance
 
-Retention guidance, reviewed with Claude on 2026-11-14. The storage estimate
+Retention guidance from 2026-11-14. The storage estimate
 was roughly 105 GB **on that date**, before later downloads and experiments;
 it is historical, not current disk usage. Most local files are model assets and
 experiment evidence. Git tracks source, protocols and compact reports;

@@ -3,7 +3,8 @@
 [Quantization background](quantization_foundations.md) defines rounding, error,
 NF4, memory accounting and what a format comparison can establish.
 
-Completed fixed-subset computational measurements. Human writing assessment is deferred and is not required to complete this reporting phase.
+These measurements compare seven model configurations on fixed subsets. The
+4B physics adapter was evaluated with computational metrics.
 
 | Condition | General /128 | Physics /96 | GSM8K /128 | IFEval /32 |
 | --- | ---: | ---: | ---: | ---: |
@@ -19,8 +20,12 @@ Each full condition has 384 items. General/physics use custom zero-shot MMLU lik
 
 Saved NF4 and BF16 Transformers are different workflow representations; GGUF uses llama.cpp with batch one, while Transformers generation uses batch eight. Greedy decoding, non-thinking mode and seed 42 are fixed. GSM8K/IFEval output caps are 512/1024 tokens. Close counts do not establish equivalence or a universal quantization verdict.
 
-The earlier GSM8K adapter experiment reported 121→101/128 under a different protocol and must not be compared directly with this matrix. The physics adapter’s 117→111/128 math regression remains reported; lower paper NLL is not evidence of better writing. Human quality assessment is deferred, with no required pending human action for these computational results.
+The earlier GSM8K adapter experiment reported 121→101/128 under a different
+protocol. In this comparison, the physics adapter went from 117 to 111 correct
+math answers out of 128. The adapter also assigned higher likelihood to held-out
+paper text. Writing quality was outside the scope of these measurements.
 
 The JSON companion records exact dataset/scorer revisions, evaluated implementation commits and hashes, published GGUF weight hashes, paired fixed/broken counts and exploratory unadjusted McNemar tests. Equal totals and nonsignificant tests are not equivalence findings. IFEval language-detection random-state sensitivity further limits close comparisons.
 
-Historical evaluation.json, provenance, publication records and release manifests are unchanged. Per-repository documentation updates are staged separately and require a reviewed, current parent commit before application.
+The [release catalog](../releases/README.md) links the published artifacts and
+their verified revisions.

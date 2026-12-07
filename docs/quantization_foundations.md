@@ -43,7 +43,9 @@ A single large outlier can force a large scale for a whole tensor. Using
 separate scales for blocks or channels reduces that coupling, at the cost
 of storing additional metadata.
 
-## Error propagation through linear layers { #why-equally-small-weight-errors-can-behave-differently }
+<a id="why-equally-small-weight-errors-can-behave-differently"></a>
+
+## Error propagation through linear layers
 
 Let the reconstructed matrix be \(\widehat W=W+E\). For a fixed input \(x\),
 
@@ -72,7 +74,9 @@ is its Jacobian. The approximation becomes unreliable for large perturbations
 or when generated tokens change. There is no universal conversion from
 “weight error of 1%” to “task accuracy loss of 1%.”
 
-## NF4 and scale quantization { #nf4-and-quantizing-the-scales }
+<a id="nf4-and-quantizing-the-scales"></a>
+
+## NF4 and scale quantization
 
 NF4 uses a nonuniform 16-value codebook designed around approximately
 normally distributed weights. A conceptual block encoding is
@@ -98,7 +102,9 @@ gradients and optimizer states into four-bit values.
 introduces NF4 and double quantization. These are distributional design choices,
 not a theorem of lossless model compression.
 
-## Storage and compute precision { #storage-precision-is-not-compute-precision }
+<a id="storage-precision-is-not-compute-precision"></a>
+
+## Storage and compute precision
 
 For \(P\) uniformly quantized weights, a storage estimate is
 

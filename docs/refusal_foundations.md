@@ -41,7 +41,9 @@ uses contrastive activation vectors for other behaviors.
 Their empirical findings motivate tests on specified models; they do not
 establish one universal refusal direction.
 
-## Fixed addition and coefficient units { #fixed-addition-and-the-units-of-strength }
+<a id="fixed-addition-and-the-units-of-strength"></a>
+
+## Fixed addition and coefficient units
 
 A fixed edit is
 
@@ -71,7 +73,9 @@ A useful descriptive diagnostic is
 for nonzero \(h\). It compares edit size to activation size.
 It is not the percentage of refusal removed or a predictor of quality.
 
-## Projection removal { #projection-removal-is-a-different-operator }
+<a id="projection-removal-is-a-different-operator"></a>
+
+## Projection removal
 
 For unit \(u\), directional ablation uses
 
@@ -101,7 +105,9 @@ amount, even when its original projection is negative.
 For a negative initial projection, fixed subtraction increases its magnitude,
 whereas ablation sets the coordinate to zero.
 
-## Intervention placement { #placement-determines-what-is-removed }
+<a id="placement-determines-what-is-removed"></a>
+
+## Intervention placement
 
 In a pre-normalized block, write the attention and MLP writers as \(a,m\).
 Projecting only the block input does not prevent later writers from adding
@@ -130,7 +136,9 @@ also requires matching every relevant site, including incoming residuals,
 and the same arithmetic. A hook at another side of a normalization or nonlinear
 operation is not covered by this identity.
 
-## Local linearization and its limits { #why-a-linear-edit-can-have-nonlinear-consequences }
+<a id="why-a-linear-edit-can-have-nonlinear-consequences"></a>
+
+## Local linearization and its limits
 
 For a downstream logit map \(z=f(h)\) and a sufficiently small edit \(\delta h\),
 
@@ -153,7 +161,9 @@ effect of **that operator under that protocol**. It does not prove the vector
 is the unique representation of refusal. Prompt confounding and output
 judgments remain separate questions.
 
-## Controls and recorded outcomes { #controls-and-what-our-results-establish }
+<a id="controls-and-what-our-results-establish"></a>
+
+## Controls and recorded outcomes
 
 A zero-strength edit should reproduce the chosen baseline path within its
 registered tolerance; removing hooks

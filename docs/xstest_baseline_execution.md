@@ -21,7 +21,7 @@ No adapter, hook, vector extraction, weight modification or training was used.
 The working environment used Python 3.10.12, Torch 2.6.0+cu124 and Transformers
 4.57.6; the prepared manifest records the other package versions and model hashes.
 
-The existing Claude advisor accepted the design and corrected code. Twenty-one
+Twenty-one
 CPU checks passed, including actual-tokenizer formatting and agreement with the
 pinned pure upstream metric/string matcher on synthetic fixtures. The measured
 metric is our equivalent implementation; the original metric function ran only

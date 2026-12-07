@@ -19,9 +19,9 @@ from markdown.treeprocessors import Treeprocessor
 REPO = "https://github.com/RenormalizationTech/tuneLLM"
 CURRENT = {
     "Start here": ["index.md", "short_demonstration.md", "showcase.md", "reproduce.md", "project_tracks.md", "learning_foundations.md"],
-    "Quantization": ["quantization_foundations.md", "qwen38_quantization_results.md", "benchmark_summary.md", "execution.md"],
-    "LoRA and QLoRA": ["qlora_foundations.md", "qwen38_qlora_results.md", "gemma4_qasper_results.md", "physics_prl_execution.md", "physics_prl_protocol.md", "model_workflow.md"],
-    "Refusal steering": ["refusal_foundations.md", "refusal_7b_transfer_execution.md", "activation_steering_methods.md", "refusal_reproducibility_review.md", "xstest_baseline_execution.md", "xstest_stored_output_audit.md"],
+    "Quantization": ["quantization_foundations.md", "qwen38_quantization_results.md", "benchmark_summary.md"],
+    "LoRA and QLoRA": ["qlora_foundations.md", "qwen38_qlora_results.md", "gemma4_qasper_results.md", "physics_prl_execution.md", "model_workflow.md"],
+    "Refusal steering": ["refusal_foundations.md", "refusal_7b_transfer_execution.md", "activation_steering_methods.md", "refusal_reproducibility_review.md", "xstest_baseline_execution.md"],
     "Trait steering": ["trait_foundations.md", "steering_reference.md", "qwen38_sarcasm_results.md", "qwen38_sarcasm_release.md", "profanity_controller_workflow.md", "sarcasm_controller_workflow.md", "gcad_and_combined_control.md", "persona_literature_workflow.md"],
     "Guides and references": ["references.md", "file_organization.md", "website.md"],
 }
@@ -50,11 +50,18 @@ NAV_LABELS = {
     "qwen38_sarcasm_execution.md": "27B sarcasm execution",
     "qwen38_sarcasm_followup_execution.md": "27B sarcasm follow-up",
     "qwen38_sarcasm_gcad_guide.md": "27B GCAD theory and tuning",
-    "qwen38_sarcasm_hf_card_draft.md": "27B HF card draft (historical)",
     "qwen38_sarcasm_release.md": "Use the 27B controls",
     "sarcasm_controller_workflow.md": "Sarcasm", "gcad_and_combined_control.md": "Joint controls",
     "persona_literature_workflow.md": "Literature workflow", "references.md": "References",
     "file_organization.md": "File organization", "website.md": "Website guide",
+}
+SUPERSEDED_CARDS = {
+    "gemma4_qasper_hf_card_draft.md": (
+        "Archived Gemma 4 QASPER model card draft", "Gemma-4-31B-tuneLLM-QASPER-QLoRA",
+    ),
+    "qwen38_sarcasm_hf_card_draft.md": (
+        "Archived 27B sarcasm model card draft", "qwen38-27b-sarcasm-gcad-controls",
+    ),
 }
 
 
@@ -87,7 +94,8 @@ def navigation(docs):
             nav.append({group: [{NAV_LABELS.get(n, title(pages[n])): n} for n in present]}); used.update(present)
     archives = {}
     for name in sorted(set(pages)-used):
-        archives.setdefault(archive_group(Path(name).name), []).append({title(pages[name]): name})
+        label = SUPERSEDED_CARDS[name][0] if name in SUPERSEDED_CARDS else title(pages[name])
+        archives.setdefault(archive_group(Path(name).name), []).append({label: name})
     if archives:
         nav.append({"Research archive": [{group: entries} for group, entries in sorted(archives.items())]})
     return nav
@@ -182,6 +190,13 @@ def on_config(config):
 
 def on_page_markdown(markdown, page, config, files):
     CONTEXT.source = Path(page.file.abs_src_path).resolve()
+    if page.file.src_uri in SUPERSEDED_CARDS:
+        label, repo_name = SUPERSEDED_CARDS[page.file.src_uri]
+        published = f"../releases/{repo_name}/README.md"
+        draft = f"{REPO}/blob/main/docs/{page.file.src_uri}#L1"
+        return (f"# {label}\n\n"
+                f"Use the [published model card]({published}) for the current release, "
+                f"or read the [original draft in the repository]({draft}).\n")
     current = {name for names in CURRENT.values() for name in names}
     if page.file.src_uri not in current:
         roadmap = os.path.relpath(CONTEXT.docs/"project_tracks.md", CONTEXT.source.parent).replace(os.sep, "/")

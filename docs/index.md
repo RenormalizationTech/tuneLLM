@@ -1,23 +1,24 @@
 # tuneLLM research documentation
 
-**Quantization, LoRA/QLoRA and activation steering of open-source language models.**
+**Quantization, LoRA/QLoRA and activation steering of open-weight language models.**
 
-tuneLLM is an AI-assisted research project studying compression, domain
-adaptation, refusal and written traits. The experiments compare interventions
-against fixed baselines and report quality costs, unsuccessful transfers and
-retained experimental references together.
+tuneLLM studies how to make language models smaller, adapt them to specific
+tasks, and change how they answer without retraining. The experiments compare
+each change with the original model or a prompting baseline. They report where
+answers improved, where quality dropped, and which experiments failed to meet
+their criteria.
 
 ## Find what you need
 
 | Destination | Contents |
 | --- | --- |
-| [Short demonstration](short_demonstration.md) | A four-minute recorded comparison of QASPER adaptation and tunable sarcasm; no GPU needed. |
+| [Short demonstration](short_demonstration.md) | A five-minute recorded comparison of QASPER adaptation and tunable sarcasm; no GPU needed. |
 | [Results and examples](showcase.md) | Main findings, study limitations and saved responses. |
 | Quantization | [4B measurements](benchmark_summary.md) and [27B NF4/Q4_K_M results](qwen38_quantization_results.md). |
 | LoRA and QLoRA | [4B physics results](physics_prl_execution.md), [27B QASPER/PRL adapters](qwen38_qlora_results.md), and [Gemma 4 31B QASPER](gemma4_qasper_results.md). |
 | [Release catalog](../releases/README.md) | All eleven public packages, model cards and pinned Hugging Face revisions. |
 | [Reproduce](reproduce.md) | CPU checks, loading instructions and separate runtime environments. |
-| [Project status](project_tracks.md) | Completed work and deferred studies. |
+| [Project status](project_tracks.md) | Completed studies, their outcomes and what is not currently pursued. |
 | [Theoretical background](learning_foundations.md) | Formulations, assumptions and primary references underlying the methods and implementation choices. |
 
 Use the left sidebar to switch topics, its search box to find a term, and
@@ -25,20 +26,32 @@ Use the left sidebar to switch topics, its search box to find a term, and
 same site navigation. Historical protocols are under **Research archive**;
 they remain searchable and keep their original URLs.
 
-Start with the [results and saved examples](showcase.md), then use the
-[reproduction guide](reproduce.md) to inspect an artifact or run the portable
-CPU checks. [GitHub](https://github.com/RenormalizationTech/tuneLLM) contains the
-code and compact results; [Hugging Face](https://huggingface.co/RenormalizationTech)
-hosts eleven published artifacts, including the evaluated 27B NF4 and Q4_K_M bases.
+## Key terms
+
+- **Quantization** stores model weights at lower precision to reduce memory use.
+  NF4 is a 4-bit representation. GGUF is a file format that can store weights at
+  several precisions.
+- **LoRA** trains a small set of additional weights called an *adapter*. QLoRA
+  trains an adapter on top of a quantized base model.
+- **Activation steering** changes the model's internal signals as it generates
+  an answer. GCAD and SAPS are two steering methods used here.
+- **QASPER** is a dataset for answering questions about research papers. Answer
+  F1 measures word overlap with reference answers. **PRL** is *Physical Review
+  Letters*, the journal associated with the papers used in the abstract studies.
+- A **gate** is a preset pass/fail criterion. **Retention checks** look for drops
+  in performance on other tasks after adaptation.
+- An **AI judge** is a language model that rates answers using written scoring
+  rules. The steering and abstract studies identify where those ratings were
+  used. See [measurement and provenance](../README.md#measurement-and-provenance).
 
 ## Research tracks
 
 | Track | Question | Main evidence |
 | --- | --- | --- |
 | Quantization | What changes when a model is compressed? | [4B fixed-subset comparisons](benchmark_summary.md) and [27B NF4/Q4_K_M screen](qwen38_quantization_results.md). |
-| LoRA and QLoRA | Does adaptation improve the task beyond prompting, and what else changes? | [4B physics training](physics_prl_execution.md); [27B QASPER gain and PRL quality failure](qwen38_qlora_results.md), with fixed task and retention checks. |
+| LoRA and QLoRA | Does adaptation improve the task beyond prompting, and what else changes? | [4B physics training](physics_prl_execution.md); [27B QASPER gain and PRL quality failure](qwen38_qlora_results.md); [Gemma 4 31B QASPER gain](gemma4_qasper_results.md), with fixed task and retention checks. |
 | Refusal steering | How do subtraction and projection affect willingness and usefulness? | A dose/quality tradeoff and a selected benign case demonstration; [7B execution record](refusal_7b_transfer_execution.md). |
-| Trait steering | Can internal interventions change style while preserving coherent answers? | GCAD/SAPS references with quality costs and coupling; [consolidated evidence](steering_reference.md). |
+| Trait steering | Can internal interventions change style while preserving coherent answers? | GCAD/SAPS references with quality costs and coupling; [consolidated evidence](steering_reference.md); [27B sarcasm results](qwen38_sarcasm_results.md). |
 
 ![7B refusal steering development counts](assets/refusal_tradeoff.svg)
 
@@ -47,57 +60,60 @@ AI-judged development counts; the weaker-dose candidate was graded in a separate
 packet from the reused baseline. The later selected-case diagnostic is a
 separate result. [Figure data, interpretation and examples](showcase.md).
 
-## Suggested reading { #a-short-reading-path }
+## Main findings
 
-1. [Results and examples](showcase.md): the main tradeoff and two selected saved responses.
-2. [Activation steering methods](activation_steering_methods.md): the intervention equations and implementation choices.
-3. [Four-behavior evidence](steering_reference.md): model-specific results, controls and limits.
-4. [Reproduce](reproduce.md): portable CPU tests, pinned inference bundles and separate environments.
-5. [Methods and references](references.md): published approaches and source attribution.
-6. [File organization and storage rules](file_organization.md): where new files belong and how history is retained.
+- **QLoRA.** Both paper-question adapters improved Answer F1 on a custom
+  QASPER subset. Qwen3.8-27B rose from 0.567 with a development-selected prompt
+  to 0.690. Gemma 4 31B rose from 0.334 to 0.640 when scoring allowed answers
+  wrapped in Markdown code blocks. Strict scoring rejected all such baseline
+  outputs. In the 27B physics abstract study, the automated evaluator preferred
+  the base model in the blinded comparison.
+- **Quantization:** 4B GGUF compression gave large size and throughput gains on
+  a fixed microbenchmark; 27B NF4 and Q4_K_M scored similarly on a small screen,
+  without a same-backend BF16 control.
+- **Steering:** refusal subtraction reduced refusals but also reduced
+  usefulness and acted on unsafe requests too. Trait steering produced strong
+  sarcasm on 7B and, at high strength, on 27B, but with coherence costs; no
+  tested 27B strength passed every gate, and no joint 7B controller qualified.
+
+<a id="a-short-reading-path"></a>
+
+## Suggested reading
+
+1. [Results and examples](showcase.md): measured findings, limitations and two selected saved responses.
+2. [Short demonstration](short_demonstration.md): recorded answers on one QASPER question and at several sarcasm strengths.
+3. [Theoretical background](learning_foundations.md): notation, objectives and evaluation principles.
+4. [Activation steering methods](activation_steering_methods.md): the intervention equations and implementation choices.
+5. [Four-behavior evidence](steering_reference.md): model-specific steering results, controls and limits.
+6. [Reproduce](reproduce.md): portable CPU tests, pinned inference bundles and separate environments.
+7. [Methods and references](references.md): published approaches and source attribution.
 
 ## Published artifacts
 
-- [Qwen3-4B GGUF](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-GGUF): BF16, Q8_0 and Q4_K_M inference representations.
-- [Qwen3-4B NF4 base](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-NF4): saved unadapted quantized base and reload checks.
-- [Physics QLoRA adapter](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-PRL-Writing-QLoRA): experimental domain-text training with evaluation and prepared data.
-- [7B trait controls](https://huggingface.co/RenormalizationTech/qwen2.5-7b-gcad-steering-controls): activation banks and a standalone runtime.
-- [7B refusal experiment](https://huggingface.co/RenormalizationTech/qwen2.5-7b-refusal-steering-experiment): frozen direction, runtime and selected-case findings.
+Eleven packages are public on [Hugging Face](https://huggingface.co/RenormalizationTech):
 
-The [release index](../releases/README.md) records current HF revisions and local
-card/payload locations. Steering bundles use separately obtained upstream base
-weights; they are distinct from LoRA adapters.
+- **Qwen3-4B:** [GGUF](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-GGUF) (BF16, Q8_0, Q4_K_M), [NF4 base](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-NF4) and the experimental [physics QLoRA adapter](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-PRL-Writing-QLoRA) with prepared data.
+- **Qwen2.5-7B:** [trait-steering controls](https://huggingface.co/RenormalizationTech/qwen2.5-7b-gcad-steering-controls) and the [refusal-steering experiment](https://huggingface.co/RenormalizationTech/qwen2.5-7b-refusal-steering-experiment).
+- **Qwen3.8-27B:** [NF4 base](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-NF4), [Q4_K_M GGUF](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-GGUF), [QASPER adapter](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-QASPER-QLoRA), experimental [PRL abstract adapter](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-PRL-Abstract-QLoRA) and experimental [sarcasm controls](https://huggingface.co/RenormalizationTech/qwen38-27b-sarcasm-gcad-controls).
+- **Gemma 4 31B:** [QASPER adapter](https://huggingface.co/RenormalizationTech/Gemma-4-31B-tuneLLM-QASPER-QLoRA) with its tested local inference helper.
 
-## Current scope and historical records
+The [release catalog](../releases/README.md) records the verified revision of
+each package. Steering bundles contain activation directions and runtimes, not
+model weights; their upstream base weights are obtained separately.
 
-The planned 4B, 7B and text-only 27B work is complete. Eleven packages are public,
-including five Qwen3.8 releases. Detailed benchmarks and methods live under
-**Quantization**, **LoRA and QLoRA**, **Refusal steering** and **Trait steering**.
-The [results overview](showcase.md) summarizes the findings; the
-[release catalog](../releases/README.md) lists the artifacts.
+## Project status and historical records
 
-QASPER passed its custom-subset task and retention gates; PRL failed abstract
-quality and remains experimental. Stronger 27B GCAD induced sarcasm with
-coherence costs, but no strength passed every gate. Both sarcasm outcomes remain
-unchanged: `development_null` and `exploratory_null_through_b16`. The
-[tunable controls](qwen38_sarcasm_release.md) are an experimental demonstration.
-The [project status](project_tracks.md) and
-[final 27B closeout](../results/qwen38_project_closeout_02.json) retain the
-completed scope and unchanged outcomes.
+All studies listed here are complete and their registered outcomes are fixed.
+The project remains open to new questions, which would be registered as separate
+studies and would not change these results. The
+[project status](project_tracks.md) page summarizes each study and what is not
+currently pursued.
 
-The separate [Gemma 4 31B QASPER study](gemma4_qasper_results.md) is complete and
-passes its registered task and retention gates. Lenient Answer F1 improved from
-0.334 to 0.640; the strict baseline was a format floor. Its [public adapter](../releases/Gemma-4-31B-tuneLLM-QASPER-QLoRA/README.md)
-has completed independent package verification. The planned Gemma work ended
-with the [recorded QASPER comparison](short_demonstration.md#gemma-qasper-the-same-recorded-question).
-The proposed Gemma PRL study was dropped.
+All Markdown documents under `docs/` are published on this site. Protocols,
+closeouts and execution notes keep their original decisions and wording; they
+are records of what was run, not current setup instructions, and some refer to
+local run directories that are not in the repository. Use the
+[reproduction guide](reproduce.md) for public entry points.
 
-All Markdown documents under `docs/` are available through this site. Protocols,
-closeouts and execution notes preserve their historical decisions and wording;
-they are not all current setup instructions. Raw run directories and machine
-paths mentioned there may require retained local artifacts. Use the current
-reproduction guide for the public entry points.
-
-For source and data terms, read [third-party notices](../THIRD_PARTY_NOTICES.md).
-The [project README](../README.md#implementation-and-attribution) describes the
-owner's direction and the roles of Codex and Claude.
+For source and data terms, read the [third-party notices](../THIRD_PARTY_NOTICES.md)
+and [references](references.md).

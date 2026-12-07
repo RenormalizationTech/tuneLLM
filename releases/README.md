@@ -1,7 +1,7 @@
 # Published artifacts and local storage
 
-Checked 2026-11-20 UTC. Eleven HF packages are public. This directory holds their
-**card mirrors and selected historical metadata**, not model weights.
+Eleven packages are public. This directory holds their model cards and
+publication metadata. Download model weights from their Hugging Face repositories.
 [catalog.json](catalog.json) records exact revisions, card hashes, payload paths,
 result records and publication receipts.
 
@@ -9,11 +9,11 @@ result records and publication receipts.
 
 | Package | Card mirror | Verified public HF revision |
 | --- | --- | --- |
-| [4B GGUF](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-GGUF) | [README](Qwen3-4B-tuneLLM-GGUF/README.md) | [`77de6c6ef052fca13675d6b8a47ff3afc81008c8`](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-GGUF/tree/77de6c6ef052fca13675d6b8a47ff3afc81008c8) |
-| [4B NF4 base](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-NF4) | [README](Qwen3-4B-tuneLLM-NF4/README.md) | [`670ac49990add1639cd38ba0e858bdda2d9b6fb9`](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-NF4/tree/670ac49990add1639cd38ba0e858bdda2d9b6fb9) |
-| [Physics QLoRA](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-PRL-Writing-QLoRA) | [README](Qwen3-4B-tuneLLM-PRL-Writing-QLoRA/README.md) | [`3ac6a47916a86d334a7548a3d678c2fecd1c9dd7`](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-PRL-Writing-QLoRA/tree/3ac6a47916a86d334a7548a3d678c2fecd1c9dd7) |
-| [7B trait controls](https://huggingface.co/RenormalizationTech/qwen2.5-7b-gcad-steering-controls) | [README](qwen2.5-7b-gcad-steering-controls/README.md) | [`a6c49acf9ec12cac9bb6438db26604e5ca45cc74`](https://huggingface.co/RenormalizationTech/qwen2.5-7b-gcad-steering-controls/tree/a6c49acf9ec12cac9bb6438db26604e5ca45cc74) |
-| [7B refusal experiment](https://huggingface.co/RenormalizationTech/qwen2.5-7b-refusal-steering-experiment) | [README](qwen2.5-7b-refusal-steering-experiment/README.md) | [`b9649ef186570f6159fbe95011024fa04655a89e`](https://huggingface.co/RenormalizationTech/qwen2.5-7b-refusal-steering-experiment/tree/b9649ef186570f6159fbe95011024fa04655a89e) |
+| [4B GGUF](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-GGUF) | [README](Qwen3-4B-tuneLLM-GGUF/README.md) | [`0eac4f68f6dea4adc22ba432165f4af9e94715b6`](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-GGUF/tree/0eac4f68f6dea4adc22ba432165f4af9e94715b6) |
+| [4B NF4 base](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-NF4) | [README](Qwen3-4B-tuneLLM-NF4/README.md) | [`06acb6bf0d2ff619a6fe740704a8bf822c154686`](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-NF4/tree/06acb6bf0d2ff619a6fe740704a8bf822c154686) |
+| [Physics QLoRA](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-PRL-Writing-QLoRA) | [README](Qwen3-4B-tuneLLM-PRL-Writing-QLoRA/README.md) | [`5607d4c549e19908366896e929f98d623d26850f`](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-PRL-Writing-QLoRA/tree/5607d4c549e19908366896e929f98d623d26850f) |
+| [7B trait controls](https://huggingface.co/RenormalizationTech/qwen2.5-7b-gcad-steering-controls) | [README](qwen2.5-7b-gcad-steering-controls/README.md) | [`2f44888870b1fe86ce64884ec906175c00b8b0ad`](https://huggingface.co/RenormalizationTech/qwen2.5-7b-gcad-steering-controls/tree/2f44888870b1fe86ce64884ec906175c00b8b0ad) |
+| [7B refusal experiment](https://huggingface.co/RenormalizationTech/qwen2.5-7b-refusal-steering-experiment) | [README](qwen2.5-7b-refusal-steering-experiment/README.md) | [`d490c0fa030d5636590a630035523b249b453551`](https://huggingface.co/RenormalizationTech/qwen2.5-7b-refusal-steering-experiment/tree/d490c0fa030d5636590a630035523b249b453551) |
 | [27B NF4 base](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-NF4) | [README](Qwen3.8-27B-tuneLLM-NF4/README.md) | [`586bb02218d196f485c321bbde3348677c63fc6a`](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-NF4/tree/586bb02218d196f485c321bbde3348677c63fc6a) |
 | [27B GGUF](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-GGUF) | [README](Qwen3.8-27B-tuneLLM-GGUF/README.md) | [`b4351e7d6f521b71cb3842116cdff3cae00d7317`](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-GGUF/tree/b4351e7d6f521b71cb3842116cdff3cae00d7317) |
 | [27B PRL abstract QLoRA](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-PRL-Abstract-QLoRA) | [README](Qwen3.8-27B-tuneLLM-PRL-Abstract-QLoRA/README.md) | [`3bb77b924555bdcc9f92b9c4aa6cf32d63340fbc`](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-PRL-Abstract-QLoRA/tree/3bb77b924555bdcc9f92b9c4aa6cf32d63340fbc) |
@@ -30,7 +30,13 @@ The four 27B base/adapter entries include anonymous full-file download verificat
 Their catalog entries distinguish the tested model commit from the later metadata-only
 verification commit; runtime file hashes are unchanged.
 
-The separately released [27B sarcasm controls](../docs/qwen38_sarcasm_release.md) are an experimental bank/runtime package with strength 0–16 and an owner-chosen demonstration default of 8. No strength passed all registered quality gates. The new controls were downloaded anonymously and passed an isolated/offline GPU replay against the staged package. The base was re-hashed from its pinned-revision cache, whose anonymous full download was recorded on 2026-11-17; it was not freshly transferred for this check. [Public verification](../results/qwen38_sarcasm_public_verification_01.json) binds the exact revision, inventory and matching replay receipts.
+The separate [27B sarcasm controls](../docs/qwen38_sarcasm_release.md) contain the
+steering vectors and code needed to use them. Strength is adjustable from 0 to
+16. The example setting of 8 failed the coherence criterion. The anonymous
+download reproduced the staged package's recorded GPU replay. The check reused
+the previously downloaded base model and verified its file hashes.
+[Public verification](../results/qwen38_sarcasm_public_verification_01.json)
+records the exact revision, inventory and replay receipts.
 
 ## What lives where
 
@@ -77,6 +83,11 @@ mirror reconciliation: exactly nine small metadata files refreshed across the
 three 4B packages; weights, runtimes and original manifests unchanged. All 133
 published files were checked against pinned HF file identities. No remote
 repository, experiment result or release dependency was changed.
+
+The [model-card refresh receipt](../results/huggingface_card_refresh_03.json)
+records the five updated 4B and 7B card revisions. Verification compared every
+file at the previous and updated revisions. Only `README.md` changed in each
+package.
 
 For use/download instructions, start with the [reproduction guide](../docs/reproduce.md).
 Publication tooling lives in [scripts/](../scripts/README.md); preparing a new

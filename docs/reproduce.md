@@ -49,10 +49,13 @@ CUDA compatibility or judge behavior.
 ## Download the published refusal experiment (small files only)
 
 This obtains the verified public inference package, not the original private
-experiment directories. The helper pins public revision
-`3e8a151667a8fef0ebba552a3f3d74317b1c093d` and validates all16 file hashes/sizes
-against `results/refusal_7b_huggingface_publication_01.json`. It is anonymous and
-does not execute the downloaded Python, load a model, or fetch base weights.
+experiment directories. The helper pins the original publication commit
+`3e8a151667a8fef0ebba552a3f3d74317b1c093d` and validates all 16 payload files
+against `results/refusal_7b_huggingface_publication_01.json`. The
+[release catalog](../releases/catalog.json) tracks the later public model card,
+which has its own revision. The tested helper keeps its original revision so
+the download still matches the recorded file hashes. The helper downloads files
+anonymously and verifies them without executing the included Python.
 
 ```bash
 outputs/public-cpu-env/bin/python -B -m scripts.setup_refusal_artifact --download
@@ -83,7 +86,7 @@ this example. Public bundle files are distinct from private staging inputs.
 
 ## Separate Qwen3.8-27B NF4 environment
 
-Do not upgrade the original4B/7B environment in place. The successful text-only
+Do not upgrade the original 4B/7B environment in place. The successful text-only
 smoke used Python 3.13.3, Torch 2.12.0+cu130, Transformers 5.23.0,
 Accelerate 1.12.0, bitsandbytes 0.49.2 and huggingface_hub 2.4.0. The recorded GPU
 was RTX A6000 with driver 580.178.04; these observations do not promise support
@@ -102,7 +105,7 @@ outputs/qwen38-repro-env/bin/python -B -m scripts.qwen38_nf4_smoke --inspect
 `--inspect` reads tracked source metadata and installed official implementation
 files; it does not need weights, CUDA or network. The original source download
 can use the existing downloader with `configs/qwen38_27b_nf4.json` after you
-explicitly choose to download the approximately55.6GB pinned base. No downloader
+explicitly choose to download the approximately 55.6 GB pinned base. No downloader
 is invoked by inspection or tests. GPU smoke is separately opt-in with
 `--execute-gpu`; see the runner's `--help` and the tracked execution results.
 Stored NF4 reload uses `--load-saved`, without a fresh quantization configuration.
@@ -130,8 +133,12 @@ For inference, follow the pinned public card for the selected format:
 Adapter work used an isolated Python 3.13.3 environment with
 [requirements-qwen38-science.txt](../requirements-qwen38-science.txt);
 the published `environment.lock.txt` records the installed runtime. Both
-adapters depend on the saved NF4 base at revision
-`e7644d6f288cb8a9ba51856ca2c9fa68946f70fe`. Follow the documented FP32-casting
+adapters depend on the saved NF4 base at its GPU-verified revision
+`e7644d6f288cb8a9ba51856ca2c9fa68946f70fe`; the
+[release catalog](../releases/catalog.json) also records the later
+metadata-only card update `586bb02218d196f485c321bbde3348677c63fc6a` (used by
+the 27B sarcasm controls), which kept all weight and runtime files
+byte-identical ([NF4 verification receipt](../results/qwen38_nf4_public_verification_01.json)). Follow the documented FP32-casting
 PEFT preparation and `PeftModel.from_pretrained` loading route. Do not pass a
 new quantization configuration to the already quantized base. Native NF4
 screens and PEFT-prepared science runs are distinct workflows. GGUF uses the
@@ -207,44 +214,54 @@ exact phase approvals. Historical replay needs retained author rubrics, raw
 trajectories, journals and the frozen run root; a clean checkout does not contain
 those assets. Do not re-run closed model or judge phases for inspection.
 
-With the retained run, the independent offline analyzer can write a fresh copy:
+If you have the retained local run directory (`outputs/qwen38-sarcasm-gcad-01/`,
+absent from a clean checkout), the independent offline analyzer can write a fresh
+copy using the separate 27B environment:
 
 ```bash
-outputs/qwen38-27b-nf4-01/env/bin/python -m scripts.qwen38_sarcasm_analyze \
+outputs/qwen38-repro-env/bin/python -m scripts.qwen38_sarcasm_analyze \
   --run outputs/qwen38-sarcasm-gcad-01 \
   --registration results/protocols/qwen38-sarcasm-analysis-01.json \
   --output outputs/my-sarcasm-analysis.json
 ```
 
-This reads saved evidence and performs no model or judge call. New research
-CPU tests are opt-in under the 27B environment; the historical Qwen2/Qwen3
-regressions use their own environment. The portable default profile is unchanged.
-Regenerate the figure in the separate
-[figure environment](../requirements-figures.txt) using
-`scripts/plot_qwen38_sarcasm_analysis.py --analysis results/qwen38_sarcasm_01.json --output outputs/my-sarcasm-figure`.
+This archived-run command reads saved evidence and performs no model or judge
+call. Opt-in research CPU tests (`pytest -m research`) require `pytest` in that
+27B environment; the historical Qwen2/Qwen3 regressions use their own
+environment, and the portable default profile is unchanged. On a clean checkout,
+regenerate the figure from tracked `results/qwen38_sarcasm_01.json` in a separate
+[figure environment](../requirements-figures.txt):
+
+```bash
+python3 -m venv outputs/figures-env
+outputs/figures-env/bin/python -m pip install -r requirements-figures.txt
+outputs/figures-env/bin/python scripts/plot_qwen38_sarcasm_analysis.py \
+  --analysis results/qwen38_sarcasm_01.json \
+  --output outputs/my-sarcasm-figure
+```
 
 
 ## Completed 27B activation and stronger-GCAD follow-up
 
 The [separate follow-up](qwen38_sarcasm_followup_execution.md) uses the same saved NF4 base and fitted bank. Its [prospective registration](../results/protocols/qwen38-sarcasm-followup-01.json) binds a single launcher for audit, mechanics, fixed-token replay, seven generation arms, judging and offline analysis. It closed as an exploratory quality-gate null despite strong sarcasm at strengths 8/16. Do not rerun completed model or judge calls for inspection.
 
-The CPU mechanics/reporting tests are explicitly opt-in; the default portable profile excludes them:
+The CPU mechanics/reporting tests are explicitly opt-in (with `pytest` installed in the separate 27B environment); the default portable profile excludes them:
 
 ```bash
-outputs/qwen38-27b-nf4-01/env/bin/python -B -m pytest -q -m research \
+outputs/qwen38-repro-env/bin/python -B -m pytest -q -m research \
   tests/test_qwen38_sarcasm_followup.py \
   tests/test_qwen38_sarcasm_followup_pipeline.py
 ```
 
-All 24 tests pass without a model load or judge call. Raw activation replay requires retained local tensors, prompts and journals. The compact result and figure receipt are tracked. The standalone presentation helper reads that result, performs no new statistics or selection and needs only the figure environment:
+All 24 tests pass without a model load or judge call. Raw activation replay requires retained local tensors, prompts and journals (absent from a clean checkout). The compact result and figure receipt are tracked, so on a clean checkout the standalone figure helper reads `results/qwen38_sarcasm_followup_01.json` directly, performs no new statistics or selection and needs only the separate figure environment (`requirements-figures.txt`):
 
 ```bash
-outputs/public-polish-01/plot-env/bin/python scripts/plot_qwen38_sarcasm_followup.py \
+outputs/figures-env/bin/python scripts/plot_qwen38_sarcasm_followup.py \
   --analysis results/qwen38_sarcasm_followup_01.json \
   --output-prefix outputs/my-sarcasm-followup-figure
 ```
 
-Existing figure files are preserved; choose a fresh output prefix. Neither reproduction command trains or changes model weights.
+Existing figure files are preserved; choose a fresh output prefix. Neither command trains or changes model weights.
 
 
 ## Published tunable 27B controls
@@ -260,7 +277,7 @@ The 53 release CPU tests include tiny-model parity and scratch staging. Their
 staging/bank cases require retained local bank, provenance and upstream licence
 assets in the isolated NF4 environment; they are opt-in research checks, not the
 default portable profile. The separate GPU verifier compares against retained
-study trajectories and is a maintainer conformance check. Users should run the
+study trajectories and is an archived-run conformance check. Users should run the
 published `runtime.example` entry point. It performs no implicit download.
 The [public verification record](../results/qwen38_sarcasm_public_verification_01.json)
 links the two passing isolated GPU receipts. No new judge or quality run was made

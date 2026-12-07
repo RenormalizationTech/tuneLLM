@@ -77,7 +77,7 @@ The definitive NF4 nonwriting baseline used batch 8 and completed in about
 
 The two-example writing baseline completed all 30 tasks in about 288 seconds.
 All outputs were nonempty, none hit the generation cap, and one received an
-automatic new-number/citation flag. Human ratings remain pending. There were no
+automatic new-number/citation flag. No human ratings were collected. There were no
 exact 25-word-shingle matches to the local training corpus; this diagnostic does
 not establish originality or absence of memorization.
 
@@ -363,19 +363,17 @@ separately randomized 60-pair JSON packet; its key is excluded and committed by
 SHA256 only. No human ratings have been supplied, and writing-quality improvement
 remains unestablished.
 
-The exact selected epoch-1 adapter is staged under
-`artifacts/releases/Qwen3-4B-tuneLLM-PRL-Writing-QLoRA/`, with a reviewed manifest
-at `outputs/physics_adapter_release_manifest.json`. It is published privately as
-[RenormalizationTech/Qwen3-4B-tuneLLM-PRL-Writing-QLoRA](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-PRL-Writing-QLoRA) at revision
-`fcd1af6d47678431d69cbdff6b1e6af4bee57854`. All 49 revision-pinned remote file hashes matched the
-reviewed manifest. Downloaded adapter/config/tokenizer bytes matched, and all
+The selected epoch-1 adapter is available in the
+[public release catalog](../releases/README.md#current-public-releases). It
+was first verified at revision `fcd1af6d47678431d69cbdff6b1e6af4bee57854`.
+All 49 files at that revision matched the manifest. The downloaded adapter,
+configuration and tokenizer files matched, and all
 eight title probes reproduced identical input and generated token IDs on the
 pinned downloaded NF4 base with requantization forbidden. This is an eight-title
 reload check, not a replay of the whole benchmark; logits were not compared.
 See `results/physics_huggingface_publication.json`.
 
-The code suite passed 87 tests. After the advisor requested explicit writing
-prompt-condition and truncation disclosures, all 11 release-staging tests passed
-again. Claude reviewed the rebuilt payload and found no blocking issues; see
-`results/reviews/physics_release_advisor_review.md`. The only outstanding step
-is actual human writing review. No GitHub push was performed.
+The code suite passed 87 tests, including 11 release-staging checks. The
+[release review](../results/reviews/physics_release_advisor_review.md) documents
+the prompt conditions and truncation limits. No human writing ratings were
+collected for this pilot.

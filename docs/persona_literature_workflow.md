@@ -1,11 +1,9 @@
 # Literature-first isolated behavior steering
 
-User-selected policy, 2026-11-14: first follow an established workflow and
-released author data/code where available. Establish and document each isolated
-trait before consolidating its reusable workflow. Combined control is a separate
-experimental topic for later discussion and literature review, not an automatic
-stage after isolated results. Finish the selected 4B work before further 14B
-experiments. Physics LoRA remains an independent learning exercise.
+Start with a published method and its released code and data. Evaluate one
+trait at a time before trying combinations. This guide covers changes to
+model activations during inference. The physics adapter studies train weights
+and follow a [different workflow](model_workflow.md).
 
 | Trait | Reference | Scope |
 | --- | --- | --- |
@@ -17,7 +15,7 @@ The [source review](../results/reviews/persona_literature_source_review.md) reco
 what was inspected: 32 small files verified against canonical Git blobs and
 SHA-256s, with no dependency or model installation during the audit.
 
-## Current priority: original-model method references
+## Results using the original models
 
 Original-model references now include completed [GCAD impoliteness](author_gcad_impolite_closeout.md)
 and [Mistral sarcasm](author_saps_mistral_closeout.md) effects, with explicit
@@ -32,13 +30,11 @@ baseline/random, coherence 82.69 versus85.34 baseline. Fixed/SAPS did not qualif
 The [retained profanity workflow](profanity_controller_workflow.md) uses GCAD.
 Historical4B procedures below stay unchanged.
 
-The user revised the sequence on2026-11-15: first establish the published steering
-methods on original open author models. Use Qwen2.5-7B for the explicit GCAD
-impoliteness reference and the documented profanity procedure, and Mistral-7B-v0.1
-for SAPS sarcasm. No new OpenAI API setup is required: existing Claude grading is
-an explicitly disclosed evaluator adaptation; profanity can use the paper's
-local self-judge. Missing profanity inputs may be reconstructed, clearly labelled
-as new. No exact numerical reproduction is promised.
+The original-model references used Qwen2.5-7B for GCAD impoliteness and
+profanity, and Mistral-7B-v0.1 for SAPS sarcasm. Claude served as an automated
+evaluator in the adapted protocol. Reconstructed profanity inputs are labeled
+in the relevant study records. These choices affect comparisons with the
+published studies.
 
 The [source audit](../results/reviews/author_model_source_audit_01.md) records the
 published-log lineage issues and paper/code differences. The
@@ -80,8 +76,7 @@ stronger-magnitude proposal was not executed and is superseded by this decision.
 
 Rudeness is first under the [PV adaptation protocol](persona_reference_protocol.md),
 then separate [sarcasm](sarcasm_reference_protocol.md) and
-[profanity](profanity_reference_protocol.md) protocols. The source audit and
-Claude's implementation reviews are complete. The frozen runners passed 34 PV,
+[profanity](profanity_reference_protocol.md) protocols. The frozen runners passed 34 PV,
 24 SAPS, 21 artifact-generation, 31 grid-extension and 27 SAPS-continuation CPU checks. The original
 rudeness two-stage search closed as selection_null. The original SAPS study
 closed at its added positive-control quality gate, before actual steering.
@@ -103,9 +98,9 @@ Original results remain unchanged. See the
 
 ## Consolidated method contracts
 
-All current studies use the original, unadapted Qwen3-4B BF16 checkpoint.
-Physics LoRA, quantization comparisons and refusal vectors are separate inputs
-and results, not components of these trait experiments.
+The following method descriptions refer to the earlier Qwen3-4B experiments
+and use the unadapted BF16 checkpoint. The original-model experiments above
+used Qwen2.5-7B or Mistral-7B, depending on the method.
 
 For PV rudeness and profanity, construct opposing prompted answers on matched
 questions. Filter using the reference trait and coherence rules, teacher-force

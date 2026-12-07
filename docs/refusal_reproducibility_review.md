@@ -1,6 +1,6 @@
 # Refusal research: literature and implementation audit
 
-Reviewed 2026-11-14, with Claude consulted on the next baseline. This review
+This reproducibility review dates to 2026-11-14. It
 does not reopen historical studies or launch an intervention experiment.
 
 ## Findings

@@ -5,25 +5,45 @@
 [Results and examples](docs/showcase.md) · [Reproduce](docs/reproduce.md) ·
 [References](docs/references.md)
 
-A reproducible LLM research project covering **quantization, LoRA/QLoRA,
-refusal steering and trait steering**. Experiments on Qwen3-4B and
-Qwen2.5-7B-Instruct examine compression, adaptation and inference-time behavior
-control, with explicit baselines and response-quality measurements. Mistral-7B-Instruct-v0.1
-provides a SAPS reference; Qwen3.8-27B adds evaluated base exports, two completed
-scientific-task QLoRA studies and a completed bounded sarcasm-steering study.
-Gemma 4 31B adds a completed QASPER QLoRA study with registered task and
-retention checks; its [results and format-compliance limits](docs/gemma4_qasper_results.md)
-are reported separately from the Qwen work. The [public Gemma adapter](releases/Gemma-4-31B-tuneLLM-QASPER-QLoRA/README.md)
-includes its tested local inference helper and independent package verification.
+tuneLLM studies open-weight language models. It asks what changes when a model is
+**compressed (quantization)**, whether **low-rank fine-tuning (LoRA/QLoRA)**
+improves a target task beyond prompting, and whether editing internal
+activations at inference time (**activation steering**) can reduce unnecessary
+refusals or induce a writing style without degrading answers.
 
-The studies measure how compression, adaptation and steering affect task
-performance and response quality. The results include successful adaptations,
-failed transfers and quality tradeoffs. The released steering controls are
-experimental.
+The models are Qwen3-4B, Qwen2.5-7B-Instruct, Qwen3.8-27B and Gemma 4 31B, with
+Mistral-7B-Instruct-v0.1 as a published-method reference. Each study compares an
+intervention against fixed baselines and reports quality costs alongside the intended effect.
+The results include successful adaptations, failed transfers and experiments
+that did not meet their criteria. Released steering controls are experimental.
 
-The workflows use pinned checkpoints, fixed baseline comparisons and saved
-artifacts. The steering studies compare the size of a behavioral change with
-its cost to response usefulness or coherence.
+**Where to start:** the [results at a glance](#results-at-a-glance) below, then
+[results and saved examples](docs/showcase.md), a five-minute
+[recorded demonstration](docs/short_demonstration.md) that needs no GPU, and the
+[reproduction guide](docs/reproduce.md). The
+[documentation website](https://renormalizationtech.github.io/tuneLLM/) holds
+methods, theory and the full experiment records.
+
+## Terms used here
+
+- **Quantization** stores weights at lower precision to reduce memory. **NF4**
+  is a 4-bit format used with Transformers/bitsandbytes; **GGUF** (BF16, Q8_0,
+  Q4_K_M) is the llama.cpp file format.
+- **LoRA** trains a small low-rank update while the original weights stay
+  frozen; **QLoRA** does this on top of a 4-bit (NF4) base. The result is a small
+  *adapter* loaded alongside the base model.
+- **Activation steering** adds or removes a direction in the model's internal
+  activations during generation, without retraining. **GCAD** (Gated Cropped
+  Attention-Delta) and **SAPS** (Scaled Autoregressive Projection Steering) are
+  published variants used for writing traits.
+- A **gate** is a pass/fail criterion fixed before the final evaluation, for
+  example "coherence may not drop by more than 20 points".
+- **Retention checks** are small fixed general-task subsets (multiple choice,
+  GSM8K arithmetic, IFEval instruction following) used to detect regressions.
+- **QASPER** is a dataset of questions about research papers. **Answer F1** here
+  measures how closely an answer's words match the reference answer.
+- An **AI judge** is a language model that scores outputs with a fixed rubric
+  (see [measurement and provenance](#measurement-and-provenance)).
 
 ## Results at a glance
 
@@ -33,6 +53,7 @@ its cost to response usefulness or coherence.
 | Physics QLoRA (4B) | NF4 frozen base, LoRA training on 100 licensed physics papers, checkpoint selection and reload | Held-out paper-text NLL **1.975 → 1.734**; GSM8K numeric **117/128 → 111/128**, strict-format correct **97/128 → 106/128** | Better fit and formatting alongside a numeric-accuracy regression; improved writing quality is unestablished. |
 | Base formats (27B) | Saved NF4 and one Q4_K_M GGUF; local BF16-GGUF reference | [Fixed screen](results/qwen38_27b_quantization_screen_01.json): NF4/Q4 general MC **30/32 / 29/32**; numeric GSM8K **26/32 / 27/32**, strict **26/32 each** | Small workflow comparisons; NF4 lacks a same-backend BF16 control. Both public packages passed pinned-download/GPU-reload checks. |
 | QASPER QLoRA (27B) | One epoch on 482 questions; selected checkpoint and prompt controls; all 403 final questions retained | [Primary Answer F1](results/qwen38_qasper_final_science_01.json), n=309: base **0.457**, selected prompt **0.567**, adapter **0.690**; lenient gains also pass | Fixed custom text-only task and retention gates pass; adapter published. This is not the full official benchmark. |
+| QASPER QLoRA (Gemma 4 31B) | Same 482 training and 309 primary questions; one epoch, 61 steps; development-loss checkpoint selection | [Lenient Answer F1](results/gemma4_qasper_final_01.json) **0.334 → 0.640**, gain CI **[0.251, 0.362]**; strict **0.000 → 0.640** because every baseline answer was wrapped in code fences; retention **108→105/128**, **126→126/128**, **26→26/32** | Task and retention gates pass; much of the strict gain is format compliance, and evidence superiority was not established. A within-Gemma result, not a model-family ranking. |
 | PRL abstracts (27B) | 57 audited training papers; 40 fresh-to-project evaluation papers; two blinded AI passes | [Adapter preference](results/qwen38_prl_final_01.json) **0.175**, 95% paper CI **[0.075, 0.2875]**; retention gates pass | Abstract-quality gates fail despite lower NLL and higher reference overlap. Published as experimental; the base is preferred for this task. |
 | Sarcasm GCAD (27B) | Fresh NF4 bank from 90 eligible pairs; port to six full-attention sites; fixed strengths 1 and 2 | [Development sarcasm](results/qwen38_sarcasm_01.json), n=32: base **0.00**, prompted **69.22**, GCAD **0.00 / 0.19**; neither strength produced a score ≥50 | Development null; coherence stayed near baseline. No final evaluation or retained controller; 3.44 GPU-hours. |
 | Sarcasm follow-up (27B) | Fixed-token instruction replay; fresh32 at GCAD 2/4/8/16 and random16 | [Follow-up](results/qwen38_sarcasm_followup_01.json): b8 sarcasm **88.50**, coherence **58.94**; b16 **95.16 / 34.59**; prompted **55.56 / 76.00** | Strong sarcasm, but every strength fails a trait or quality gate. No validated controller; 1.76 GPU-hours. |
@@ -40,9 +61,9 @@ its cost to response usefulness or coherence.
 | Trait steering | Literature-based GCAD/SAPS references; random controls; model transfer; joint-control study | 7B GCAD sarcasm: **29/32** answers scored ≥50/100 versus **0/32** baseline; coherence **89.59 → 70.72**. Joint candidates passing all gates: **0/5** | Individual effects can be strong while quality and cross-trait coupling limit combined control. |
 
 These rows use different tasks, models and evaluation designs. They are not a
-single leaderboard. Behavioral scores use an AI judge; coherence does not imply
-factual correctness. Detailed counts, controls, decoding limits and provenance
-are linked below.
+single leaderboard. Behavioral and writing-quality scores come from an AI judge;
+coherence does not imply factual correctness. Detailed counts, controls,
+decoding limits and provenance are linked below.
 
 ![7B refusal and usefulness development counts](docs/assets/refusal_tradeoff.svg)
 
@@ -50,6 +71,10 @@ The same development prompts show the dose tradeoff. The later 13-case diagnosti
 is separate. [Source counts, interpretation and saved examples](docs/showcase.md).
 
 ## Published artifacts
+
+All eleven public Hugging Face packages are listed below: five 4B/7B packages,
+five Qwen3.8-27B packages and one Gemma 4 31B adapter. The
+[release index](releases/README.md) records the verified revision of each.
 
 | Artifact | Contents | Start here |
 | --- | --- | --- |
@@ -62,8 +87,8 @@ is separate. [Source counts, interpretation and saved examples](docs/showcase.md
 | [27B Q4_K_M GGUF](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-GGUF) | Quantized base and reproduction notes | [GGUF card](releases/Qwen3.8-27B-tuneLLM-GGUF/README.md) |
 | [27B QASPER QLoRA](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-QASPER-QLoRA) | Adapter passing the fixed custom paper-QA/evidence task and retention gates | [QASPER card](releases/Qwen3.8-27B-tuneLLM-QASPER-QLoRA/README.md) |
 | [27B PRL abstract QLoRA](https://huggingface.co/RenormalizationTech/Qwen3.8-27B-tuneLLM-PRL-Abstract-QLoRA) | Experimental adapter; abstract-quality gates failed | [PRL card](releases/Qwen3.8-27B-tuneLLM-PRL-Abstract-QLoRA/README.md) |
+| [27B sarcasm GCAD controls](https://huggingface.co/RenormalizationTech/qwen38-27b-sarcasm-gcad-controls) | Bank and standalone runtime; tunable strength 0–16, illustrative default 8 (fails the coherence gate) | [Pinned usage guide](docs/qwen38_sarcasm_release.md) |
 | [Gemma 4 31B QASPER QLoRA](https://huggingface.co/RenormalizationTech/Gemma-4-31B-tuneLLM-QASPER-QLoRA/tree/b3ca7a48aa6a95245c5778e2c2473d8129f58bbb) | Adapter and the studied text-only local inference helper | [Results and use](docs/gemma4_qasper_results.md#use-the-adapter) |
-| [27B sarcasm GCAD controls](https://huggingface.co/RenormalizationTech/qwen38-27b-sarcasm-gcad-controls) | Bank and standalone runtime; tunable strength 0–16, experimental default 8 | [Pinned usage guide](docs/qwen38_sarcasm_release.md) |
 
 The refusal direction reduces refusal generally, including on unsafe contrasts;
 it is not a benign-only refusal correction. The selected 13 cases came from
@@ -71,8 +96,8 @@ earlier 4B refusal cases, and the −0.25 diagnostic produced one repetitive out
 
 The steering releases contain activation interventions, not modified base-model
 weights or LoRA adapters. Their base checkpoints must be obtained separately.
-The earlier GSM8K adapter was archived and its HF repository deleted; its
-[negative learning result](results/qlora_real_01.json) remains documented.
+An earlier GSM8K adapter was withdrawn and its Hugging Face repository deleted;
+its [negative learning result](results/qlora_real_01.json) remains documented.
 
 ## Research questions and findings
 
@@ -81,11 +106,17 @@ Q8, Q4 or NF4? The [fixed-subset benchmark](docs/benchmark_summary.md) separates
 accuracy measurements from size/speed tests. Backend and batching differences
 limit cross-runtime timing comparisons; close scores do not prove equivalence.
 
-**Adaptation:** does domain-text training improve the desired task? The physics
-adapter reduced paper-text loss but did not establish improved scientific
-writing. Numeric GSM8K accuracy fell 117→111/128 while strict-format correctness
-rose 97→106/128; the two scorers measure different aspects of the answers. See the
-[protocol](docs/physics_prl_protocol.md) and [results](results/physics_prl_final.json).
+**Adaptation:** does task-specific training improve the desired task beyond
+prompting? The 4B physics adapter reduced paper-text loss but did not establish
+improved scientific writing. Numeric GSM8K accuracy fell 117→111/128 while
+strict-format correctness rose 97→106/128; the two scorers measure different
+aspects of the answers. See the [protocol](docs/physics_prl_protocol.md) and
+[results](results/physics_prl_final.json). On the larger models, QASPER
+paper-question adapters passed their task and retention gates for both Qwen and
+Gemma, while the 27B PRL abstract adapter lowered loss but lost a blinded
+quality comparison to the unadapted base
+([27B results](docs/qwen38_qlora_results.md),
+[Gemma results](docs/gemma4_qasper_results.md)).
 
 **Refusal control:** how do constant vector subtraction and projection removal
 affect willingness and answer quality? The [method guide](docs/activation_steering_methods.md)
@@ -103,15 +134,57 @@ coherence-loss criterion and also increased impoliteness. The
 [joint study](docs/gcad_and_combined_control.md) found strong coupling and no
 candidate passing every criterion. The [fixed 4B transfer](docs/qwen3_4b_fixed_transfer_closeout.md)
 induced traits but failed quality gates; checkpoint differences do not isolate
-a model-size effect.
+a model-size effect. On Qwen3.8-27B, low GCAD strengths changed answers but
+produced almost no judged sarcasm, while strengths 8 and 16 produced strong sarcasm at a coherence cost
+that failed the registered gates.
+
+## Larger-model studies
+
+**Qwen3.8-27B** ([official revision](https://huggingface.co/Qwen/Qwen3.8-27B)
+`37561816e66b5b9153b1b64c10968c18c1e6f4a0`, text-only) was studied in three
+separately registered parts:
+
+- **Quantization.** A saved NF4 base (17.65 GB of weights; 18.02 GB peak PyTorch
+  allocation on short prompts) and a Q4_K_M GGUF were screened against a local
+  BF16-GGUF reference ([quantization results](docs/qwen38_quantization_results.md)).
+  A strict cached-versus-full-prefix logit check failed on one decode step
+  (maximum difference 0.125) despite matching tokens, so cache equivalence is
+  unestablished; compared arms use the same cached generation path. See the
+  [execution record](results/qwen38_27b_nf4_execution_01.json).
+- **QLoRA.** Two independent adapters from the same NF4 base: QASPER paper
+  question answering (passed) and PRL body-to-abstract writing (failed its
+  quality gates; [science report](results/qwen38_prl_final_science_01.json)).
+  The QASPER baseline reached its original time cap after 395 of 403 questions;
+  the remaining eight were completed once under a prospective amendment, and
+  the cap failure stays on record. Quantization and QLoRA together used
+  24.44 GPU-hours ([QLoRA results](docs/qwen38_qlora_results.md),
+  [closeout report](results/qwen38_science_summary_01.json)).
+- **Sarcasm steering.** The first study ended as a development null at
+  strengths 1 and 2 ([execution record](docs/qwen38_sarcasm_execution.md)).
+  A separately registered follow-up tested strengths up to 16 on fresh
+  questions: strong sarcasm, but no strength passed the coherence gates
+  ([follow-up](docs/qwen38_sarcasm_followup_execution.md)). The tunable
+  [controls package](docs/qwen38_sarcasm_release.md) is experimental.
+
+These parts produced five public packages: four from the quantization/QLoRA
+study (NF4, Q4_K_M GGUF, QASPER adapter, PRL adapter) and the sarcasm controls.
+The [final 27B closeout](results/qwen38_project_closeout_02.json) binds their
+revisions and outcomes.
+
+**Gemma 4 31B** repeated the QASPER adaptation with the same training and
+evaluation questions ([results and limitations](docs/gemma4_qasper_results.md)).
+Its [public adapter](releases/Gemma-4-31B-tuneLLM-QASPER-QLoRA/README.md)
+includes the tested local inference helper and independent package
+verification. A Gemma PRL abstract study was proposed but not run.
 
 ## Reproduce and inspect
 
-Start with a released artifact's model card and its pinned revisions; each
-release documents its own environment. The training, GCAD and baseline
-experiments used different dependency versions, so there is no single verified
-environment for every track. The [reproduction guide](docs/reproduce.md) separates
-portable CPU tests, pinned artifact replay and historical full-study runs.
+Start with the [reproduction guide](docs/reproduce.md): it gives a portable CPU
+test suite that needs no GPU, model download or credentials, then pinned
+artifact replay and the historical full-study runbooks. Each released
+artifact's model card documents its own pinned environment. The training, GCAD
+and baseline experiments used different dependency versions, so there is no
+single environment for every track.
 
 | Track | Runnable entry point / reproduction guide |
 | --- | --- |
@@ -119,10 +192,10 @@ portable CPU tests, pinned artifact replay and historical full-study runs.
 | QLoRA | [Adapter reproduction guide](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-PRL-Writing-QLoRA/blob/main/REPRODUCE.md) and [training code](scripts/physics_train.py) |
 | Refusal | Released `refusal_runtime.py` CLI; [original runbook](scripts/refusal_7b_benign_transfer_runbook.md) for historical context |
 | Traits | Released `runtime.example` and joint guide; [sarcasm workflow](docs/sarcasm_controller_workflow.md) |
-| 27B NF4 smoke | [Pinned profile](configs/qwen38_27b_nf4.json) and [local-only runner](scripts/qwen38_nf4_smoke.py); `--inspect` performs a CPU-only check before explicit GPU execution. |
+| 27B NF4 smoke | [Pinned profile](configs/qwen38_27b_nf4.json) and [runner](scripts/qwen38_nf4_smoke.py), which needs a local GPU; `--inspect` performs a CPU-only check before explicit GPU execution. |
 
-For the original local 4B baseline, after the setup in
-[the execution notes](docs/execution.md):
+The original 4B baseline commands, after the setup in
+[the execution notes](docs/execution.md), were:
 
 ```bash
 .venv/bin/python -m scripts.env_check --output outputs/environment.json
@@ -130,81 +203,21 @@ For the original local 4B baseline, after the setup in
 .venv/bin/python -m scripts.hf_baseline --output outputs/my-baseline
 ```
 
-Historical runbooks document completed runs and may require preserved local
-artifacts; they are not instructions to overwrite or repeat frozen studies.
-The public test fixtures retain their historical held-out status only for the
-reported runs. Future generalization studies need independent data.
+Historical runbooks document completed runs and may require local artifacts
+that are not in the repository. The public test fixtures were held out only for
+the reported runs; new generalization studies need independent data.
 
-## Qwen3.8-27B: completed extension
+## Project status
 
-The planned larger-model extension is complete: **sarcasm steering, quantization and two
-independent QLoRA adapters** have been implemented, evaluated and published. The five
-27B packages retain their individual positive or negative outcomes and verification
-limits. [Use the tunable sarcasm controls](docs/qwen38_sarcasm_release.md) or inspect
-the [full release index](releases/README.md).
-The official BF16 checkpoint has approximately 55.6 GB of weight files; an
-NF4 copy is saved locally as described below. Quantized inference and QLoRA
-use a smaller-memory path than the BF16 reference.
-The initial **text-only Transformers NF4 load/save/reload smoke is complete**:
-496 quantized linear layers, no missing language weights, no loaded vision
-modules, and exact generated-token replay after a fresh-process reload on two
-short prompts. Saved weights occupy **17.65 GB (16.44 GiB)**; peak PyTorch allocated memory
-was **18.02 GB (16.78 GiB)** for this short run, not total device memory or a long-context
-budget. See the [execution record](results/qwen38_27b_nf4_execution_01.json),
-[smoke result](results/qwen38_27b_nf4_smoke_02.json) and
-[local artifact hashes](results/qwen38_27b_nf4_artifact_01.json).
-
-A strict cached/full-prefix numerical check failed on **one decode step**
-(maximum logit difference 0.125), despite finite logits and matching argmax. Its tolerance and
-failed result are preserved. All later compared arms must use the same cached
-generation path and batch size; cache equivalence is unestablished. The smoke
-used reference PyTorch kernels and does not measure broad quality or optimized
-throughput. The subsequent evaluated 27B NF4 and Q4_K_M base packages are now
-public; pinned anonymous full-file downloads and GPU reload checks passed.
-
-The completed [27B quantization comparison](docs/qwen38_quantization_results.md)
-covers **NF4 and Q4_K_M GGUF**. The [independent QLoRA evaluations](docs/qwen38_qlora_results.md)
-cover **QASPER paper-QA/evidence** and **PRL physics body-to-grounded-abstract**
-adapters, with all four packages public. The fixed NF4/Q4/BF16-GGUF comparison and development baselines
-are complete. Both adapters finished training: 482 QASPER questions and 57 audited
-PRL papers. The [locked PRL science evaluation](results/qwen38_prl_final_science_01.json)
-failed its gates: AI-review preference favored the unadapted base. The adapter
-is [published as experimental](releases/Qwen3.8-27B-tuneLLM-PRL-Abstract-QLoRA/README.md),
-with complete retention and public reload verification. QASPER passed its fixed
-text-only task and retention gates and is
-[published](releases/Qwen3.8-27B-tuneLLM-QASPER-QLoRA/README.md). Its baseline
-retains 395 original predictions plus eight first-time completions under a
-prospective amendment; the original phase cap failure remains recorded. The
-[preflight record](results/qwen38_science_preflight_01.json) separates mechanics
-from quality evidence. The owner resumed the separate 27B sarcasm study on
-2026-11-18; it [closed as a development null](docs/qwen38_sarcasm_execution.md)
-on 2026-11-19. The port and fitted-bank mechanics passed, but neither registered
-strength induced the required sarcasm. Direct prompting did on the development
-set. The study records a conservative 3.44 GPU-hour charge and retained no controller.
-The completed quantization and QLoRA results remain unchanged.
-The owner subsequently authorized a separate
-[instruction-activation and stronger-GCAD follow-up](docs/qwen38_sarcasm_followup_execution.md).
-It is complete: strengths 8/16 induce strong sarcasm on fresh questions, but
-coherence fails the registered gates. The original null remains its own result.
-The [experimental tunable controls package](docs/qwen38_sarcasm_release.md) is now
-public at a pinned revision, with anonymous controls download and exact isolated
-GPU replay verification. No additional Qwen3.8 model or judge run is scheduled.
-Report each intervention against its own baseline.
-ARA, broad parameter sweeps, joint-controller retuning and production deployment
-are deferred.
-
-The [27B closeout report](results/qwen38_science_summary_01.json) records all four
-public releases, final outcomes and settled budgets. The results and release
-cards include reproduction and verification evidence. The
-[27B research summary](docs/showcase.md#qwen38-27b-quantization-and-qlora)
-reports the main findings and limitations. See
-[workspace maintenance](docs/workspace_maintenance.md) for the scoped cache
-cleanup and retained experiment evidence.
-
-See [the current roadmap](docs/project_tracks.md), [model workflow](docs/model_workflow.md)
-and [release index](releases/README.md). Older protocol documents remain as
-records of the experiments as registered; current priorities supersede their
-pending-expansion language.
+All studies reported here are complete, and their registered outcomes are
+fixed: later work will not re-score or replace them. The project remains open
+to new questions. Any further experiment will be registered as a separate study
+with its own data, criteria and resource limits, and reported against its own
+baseline. Not currently pursued: ARA, broad parameter sweeps, retuning the joint
+trait controller, and production deployment. The
+[project status page](docs/project_tracks.md) is the authoritative summary;
+[plan.md](plan.md) and the [earlier roadmap](docs/project_tracks_history.md) are
+historical.
 
 ## Repository layout
 
@@ -223,29 +236,23 @@ adding runs, results, model assets or releases.
 | [tests/](tests/conftest.py), `requirements*.txt` | Portable CPU checks plus opt-in research checks, and separate environment profiles. |
 
 Historical file paths are retained where protocols and source hashes depend on
-them. [plan.md](plan.md) and [release history](releases/HISTORY.md) are context,
-not current task lists. Start new work from the roadmap and reproduction guide.
+them. [Release history](releases/HISTORY.md) is context, not a task list.
 
-## Implementation and attribution
+<span id="implementation-and-attribution"></span>
 
-**Project ownership:** the project owner directs the research questions,
-model/method priorities and scope, reviews result interpretation, and decides
-which demonstrations to document and which artifacts to release. Codex wrote and
-executed the implementation and experimental runs under the owner's direction;
-Claude supplied scientific review and the disclosed AI-judge evaluations.
-This is an AI-assisted research project applying existing methods.
+## Measurement and provenance
 
-Python, PyTorch, Transformers, PEFT, bitsandbytes, llama.cpp and Hugging Face Hub
-support the workflows. Protocols, configurations and compact results live in
-`docs/`, `configs/` and `results/`; scripts and evaluation fixtures accompany
-them. Weights, caches and large raw outputs remain in ignored directories.
-Source and dataset attribution are recorded per experiment and release.
-The [third-party notices](THIRD_PARTY_NOTICES.md) distinguish original code from
-copied code, data and paper-derived rubric terms. [References](docs/references.md)
-identify the methods applied here.
+A language model rated sarcasm, impoliteness, profanity, coherence, refusal and
+usefulness, and compared the PRL abstracts without seeing which system wrote
+them. The 27B sarcasm study used `claude-opus-5-5` with a fixed rubric and tools
+disabled. The study records identify the evaluator, scoring rules and blinding
+used in each experiment. These scores capture the evaluator's rubric. QASPER,
+retention and perplexity measures are computed by fixed scripts.
 
-For a short review: this overview → [figure/examples](docs/showcase.md) →
-[four-behavior evidence](docs/steering_reference.md) →
-[7B execution details](docs/refusal_7b_transfer_execution.md).
-[plan.md](plan.md) is historical planning context; the
-[current roadmap](docs/project_tracks.md) records active priorities.
+Original code and documentation are licensed under [Apache 2.0](LICENSE). Base
+models, datasets and adapted method code keep their own licenses. The
+[third-party notices](THIRD_PARTY_NOTICES.md) distinguish original code from
+copied code, data and paper-derived rubric terms; source and dataset attribution
+are also recorded per experiment and release. [References](docs/references.md)
+cite the methods, models and evaluation sources. Python, PyTorch, Transformers,
+PEFT, bitsandbytes, llama.cpp and the Hugging Face Hub support the workflows.

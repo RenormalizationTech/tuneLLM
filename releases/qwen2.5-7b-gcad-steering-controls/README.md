@@ -4,7 +4,7 @@ base_model: Qwen/Qwen2.5-7B-Instruct
 ---
 # Qwen2.5-7B GCAD steering controls
 
-## Portfolio summary
+## Research summary
 
 **Trait-steering experiment:** inference-time GCAD banks induce profanity,
 impoliteness and sarcasm on the pinned Qwen2.5-7B-Instruct checkpoint. In the
@@ -14,25 +14,14 @@ retained 0/5 combined candidates. Individual effects, quality costs and coupling
 are reported together. Banks, runtime and measured results are unchanged by this
 documentation update. The joint manifest is refreshed for the updated card.
 
-This artifact is part of **[tuneLLM](https://github.com/RenormalizationTech/tuneLLM)**, a public research portfolio
-covering quantization, LoRA/QLoRA, refusal steering and trait steering.
+This artifact is part of **[tuneLLM](https://github.com/RenormalizationTech/tuneLLM)**, a research project on quantization, LoRA/QLoRA, refusal steering and trait steering.
 [Results and saved examples](https://github.com/RenormalizationTech/tuneLLM/blob/main/docs/showcase.md) ·
 [Reproduction and environment setup](https://github.com/RenormalizationTech/tuneLLM/blob/main/docs/reproduce.md) ·
 [Methods and references](https://github.com/RenormalizationTech/tuneLLM/blob/main/docs/references.md).
 
-Related releases: [GGUF](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-GGUF),
-[NF4 base](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-NF4),
-[physics QLoRA](https://huggingface.co/RenormalizationTech/Qwen3-4B-tuneLLM-PRL-Writing-QLoRA),
-[trait controls](https://huggingface.co/RenormalizationTech/qwen2.5-7b-gcad-steering-controls),
-[refusal experiment](https://huggingface.co/RenormalizationTech/qwen2.5-7b-refusal-steering-experiment).
-Each release has its own verified environment; activation steering and adapter
-training use different mechanisms.
-
-Separate 27B work: the **text-only NF4 load/save/reload smoke is complete** on
-Qwen3.8-27B, using two simple prompts. It is a functional check, not a quality
-benchmark. A one-step cache check exceeded its numerical tolerance; that result
-is retained. The NF4 checkpoint remains local; 27B sarcasm steering and QLoRA
-training are planned. [Recorded scope](https://github.com/RenormalizationTech/tuneLLM/blob/main/results/qwen38_27b_nf4_execution_01.json).
+The [release catalog](https://github.com/RenormalizationTech/tuneLLM/blob/main/releases/README.md)
+lists the verified packages, including the Qwen3.8-27B bases, task adapters
+and experimental sarcasm controls, and the Gemma 4 QASPER adapter.
 
 
 

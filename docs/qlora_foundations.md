@@ -51,7 +51,9 @@ also documents dropout, target selection and alternative scaling.
 Our registered 27B runs used \(\alpha/r=32/16=2\), not the rsLoRA
 \(\alpha/\sqrt r\) convention.
 
-## Adapter gradients and initialization { #how-gradients-reach-the-adapter }
+<a id="how-gradients-reach-the-adapter"></a>
+
+## Adapter gradients and initialization
 
 Let \(g=\partial L/\partial y\) for one example, omitting dropout for clarity.
 The chain rule gives
@@ -89,7 +91,9 @@ The factorization is not unique: \(BA=(BC)(C^{-1}A)\) for invertible
 on the factors can matter even when two factorizations initially give the
 same effective update.
 
-## QLoRA formulation { #what-changes-in-qlora }
+<a id="what-changes-in-qlora"></a>
+
+## QLoRA formulation
 
 Let \(q_0=Q(W_0)\) denote stored quantization codes and state, and
 \(\widetilde W_0=D(q_0)\) their reconstructed numerical weights:
@@ -116,7 +120,9 @@ FP32 parameter storage does not imply every operation executes in FP32.
 See the [published loading recipe](../releases/Qwen3.8-27B-tuneLLM-QASPER-QLoRA/README.md);
 do not replace that recipe with “everything is four-bit.”
 
-## Memory accounting { #where-memory-goes }
+<a id="where-memory-goes"></a>
+
+## Memory accounting
 
 An accounting model is
 
@@ -144,7 +150,9 @@ trades recomputation for activation storage; gradient accumulation reduces
 the microbatch requirement while preserving the registered loss reduction.
 Neither changes the number of trainable parameters.
 
-## Training targets and loss masks { #targets-and-masks-define-what-the-adapter-learns }
+<a id="targets-and-masks-define-what-the-adapter-learns"></a>
+
+## Training targets and loss masks
 
 Our two 27B adapters had independent training data and weights:
 

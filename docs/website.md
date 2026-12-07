@@ -40,27 +40,29 @@ portable setup instruction.
 
 ## Finding your way around
 
-The persistent left sidebar contains site-wide navigation and search, with
-short links to the overview, results, 27B releases, reproduction and project
-status. Expand a research track for its guides. All historical protocols and
-closeouts are grouped under **Research archive**, collapsed unless you are
-reading an archived page. The current page is highlighted; its archive ancestors
-open automatically. The release catalog, GitHub source and Hugging Face are
-direct resource links in the sidebar.
+The persistent left sidebar contains site-wide navigation and search, opening
+with **Start here** (Overview, Short demonstration, Results and examples,
+Reproduce, Project status and Theoretical background). Expand a research track
+for its guides. **Research archive** contains earlier protocols, drafts and logs.
+The archive stays collapsed until you open it or visit an archived page. The
+sidebar highlights the current page. The
+release catalog, GitHub source and Hugging Face are direct resource links in
+the sidebar.
 
 **On this page** is a separate heading outline: on the right of wide screens,
 or a collapsible panel above the article on smaller screens. On phones, the
 **Menu** button opens the sidebar, including search; **Escape** or **Close menu**
 closes it and restores keyboard focus. There are no sequential Previous/Next
 controls. Every Markdown page retains its URL and is included once in the site
-tree and search index. Publishing a historical page does not change its
-experimental status or acceptance decision.
+tree and search index. Superseded model-card pages link to the published cards
+and to the original drafts in GitHub.
 
 Each tuning section starts with **Theoretical background**, before its
 workflow and result pages. The shared background under Start here specifies
 notation, objectives and evaluation principles. The background pages include
-analytical notes, numerical examples and primary references. Results and releases
-precede the shared theory page in the overview navigation.
+analytical notes, numerical examples and primary references. Overview, short
+demonstration, results and examples, reproduction and project status precede the
+shared theory page under **Start here**.
 
 Put a blank line between consecutive display-math blocks. Otherwise Markdown
 can treat both equations as prose before MathJax sees them. The site checker

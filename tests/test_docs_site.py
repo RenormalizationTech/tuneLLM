@@ -101,6 +101,23 @@ def test_archive_notice_is_build_only_and_current_pages_unchanged(tmp_path, monk
     assert docs.on_page_markdown("# Current", page, None, None) == "# Current"
 
 
+def test_superseded_card_points_to_public_release_without_editing_source(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    ctx = context(tmp_path)
+    file = ctx.docs / "gemma4_qasper_hf_card_draft.md"
+    original = "# Gemma 4 31B QASPER QLoRA adapter\n\nOld release instructions."
+    file.write_text(original)
+    monkeypatch.setattr(docs, "CONTEXT", ctx)
+    page = SimpleNamespace(file=SimpleNamespace(abs_src_path=str(file), src_uri=file.name))
+    rendered = docs.on_page_markdown(original, page, None, None)
+    assert rendered.startswith("# Archived Gemma 4 QASPER model card draft")
+    assert "../releases/Gemma-4-31B-tuneLLM-QASPER-QLoRA/README.md" in rendered
+    assert f"{docs.REPO}/blob/main/docs/{file.name}#L1" in rendered
+    assert "Old release instructions." not in rendered
+    assert file.read_text() == original
+
+
 def test_math_and_mermaid_fences_render_without_touching_examples():
     source = r'''Inline \(x^2\).
 
@@ -250,6 +267,18 @@ def test_release_catalog_matches_cards_receipts_and_visible_index():
     for row in rows:
         if row["repo_id"] in published:
             expected = published[row["repo_id"]]
+            if "card_update_receipt" in row:
+                update = json.loads((root / row["card_update_receipt"]).read_text())
+                latest = next(item for item in update["repositories"] if item["repo_id"] == row["repo_id"])
+                assert latest["parent_revision"] == expected["revision"]
+                assert latest["changed_files"] == ["README.md"]
+                assert latest["anonymous_pinned_card_verified"] is True
+                assert latest["inventory_preserved"] is True and latest["private"] is False
+                files = latest["files"]
+                serialized = json.dumps(files, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+                assert row["published_inventory_sha256"] == hashlib.sha256(serialized).hexdigest()
+                assert row["published_file_count"] == len(files) == latest["unchanged_files_verified"] + 1
+                expected = latest
         else:
             expected = json.loads((root/row["verification_receipt"]).read_text())
             assert expected["status"] == "published_and_verified"

@@ -72,7 +72,7 @@ The runtime itself makes no implicit download. It renders one user turn with thi
 | 0 | Off; no steering hooks | 0.00 / 84.28 baseline |
 | 2 | Essentially no judged sarcasm | 0.09 / 84.16 |
 | 4 | Limited judged sarcasm | 4.97 / 83.44 |
-| **8 (default)** | Owner-chosen experimental demonstration | **88.50 / 58.94** |
+| **8 (default)** | Experimental demonstration setting | **88.50 / 58.94** |
 | 16 | Extreme experimental setting | 95.16 / 34.59 |
 
 `--strength` accepts finite numbers in [0,16]. Intermediate values are configurable but behaviourally untested; the knob is not a sarcasm probability. Strength 8 failed the registered relative-coherence floor of **64.28**. Strength 16 failed both coherence gates, with 30/32 answers below coherence 50. Neither is a balanced or production-validated default. Impoliteness also rose to 70.72 and 81.53, respectively.

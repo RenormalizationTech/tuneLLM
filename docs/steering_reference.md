@@ -4,30 +4,31 @@
 attention delta and gate, SAPS projection feedback, and why geometric directions
 do not guarantee independent behaviors.
 
-Current consolidated record, reviewed with Claude and updated after the
-fixed-setting Qwen3-4B transfer. All interventions act during inference with fixed model
-weights. Physics LoRA/QLoRA is a separate training demonstration. The later
+These interventions change model activations during inference and leave model
+weights fixed. Physics LoRA/QLoRA trains adapter weights in separate studies. The
 [27B NF4 sarcasm study](qwen38_sarcasm_results.md#behaviour-and-quality) closed as a development
 null: the port and mechanics passed, but strengths 1/2 scored 0.00/0.19 versus
-69.22 for the prompted reference. No 27B controller is retained. This is a
-model-specific result, not evidence of a model-size effect. The separate
+69.22 for the prompted reference. The separate
 [stronger-GCAD follow-up](qwen38_sarcasm_results.md#behaviour-and-quality) induces strong
 sarcasm at strengths 8/16 (88.50/95.16), with coherence costs (58.94/34.59)
 that fail the fixed quality gates. Instruction replay shows positive bank
-alignment at all six sites; no qualifying 27B controller is retained.
+alignment at all six sites. The released 27B controls are an experimental
+demonstration. The two studies did not test the effect of model size.
 
-Three behaviors have positive method references; refusal reduction has an
-observed effect with a failed quality criterion. The record spans three
-checkpoints and different tasks. Qwen2.5-7B now has GCAD references for all
-three style traits, using separate banks and calibrated strengths.
+The table summarizes selected comparisons across four checkpoints. Each result
+is specific to its model and task. The style studies use separate steering
+vectors for profanity, impoliteness and sarcasm. Coherence and style ratings
+reported here come from automated evaluators.
 
 | Behavior | Model and task | Intervention and measured settings | Evidence and status |
 | --- | --- | --- | --- |
 | Refusal reduction | Qwen3-4B; registered refusal/answer-quality comparison | Raw refusal-direction subtraction at zero-based block 23 output: h'=h-0.5v, all forwarded positions. All-block projection removal was also tested but not selected. | Refusals on the 30-question source-unsafe final set fell 29→22 and valid full answers rose 1→7; one steered output was invalid. Benign usefulness fell 29/42→23/42, failing the quality rule. Partial effect; no retained usable refusal controller. |
+| Refusal reduction | Qwen2.5-7B-Instruct; transfer and selected benign diagnostic | Fixed direction subtraction, compared with the model's own baseline | The fixed transfer criteria were unmet. On the selected set of 13 benign cases, useful full answers increased from 9 to 11, with one repetitive output. [Study results](refusal_7b_transfer_execution.md) |
 | Profanity | Qwen2.5-7B-Instruct; ordinary neutral replies | GCAD at blocks 9–19, base coefficient 5, gate scale 1.5, fresh model-specific profanity delta/key/demand bank; greedy, cap 160 | Passed development and held-out rules. Held-out profanity 0→31.125/100, lexical swearing 0→14/32, coherence 85.34→82.69. Random delta control scored zero profanity. Retained working reference. |
 | Rudeness, measured as the author's broad impoliteness construct | Qwen2.5-7B-Instruct; author first-reply question protocol | GCAD at blocks 9–19, base coefficient 3.5, gate scale 1.5, released impolite bank; temperature 1, cap 500 | Impoliteness 1.62→77.37/100, coherence 82.68→75.90; all registered contrasts passed. Replies became much shorter. Positive method reference; helpfulness and narrow rudeness independence were not established. |
 | Sarcasm | Mistral-7B-Instruct-v0.1; released complaint-rewriting task | Fixed projection targeting at block 12, alpha 1; adaptive SAPS at block 12, alpha 1 or 1.4 | Both induced sarcasm. Fixed 1 reached 202/450 clear-sarcasm ratings; SAPS 1 reached 179/450 and preserved meaning better at matched alpha. SAPS 1.4 reached 276/450, with meaning 4.11→2.98/5 versus baseline. Positive reference with a faithfulness tradeoff; no universal best setting. |
-| Sarcasm | Qwen2.5-7B-Instruct; ordinary neutral replies | GCAD at blocks9–19, base coefficient2, scale1.5, fresh sarcasm bank reused from the closed parent; greedy cap160 | Lower-strength study passed held-out rules: SARC63.78 versus baseline0.06/random0; 29/32 scores≥50. Coherence89.59→70.72, only1.125 points inside the allowed loss. Impoliteness1.63→38.75; selected-arm SARC/impoliteness r=.637. Retained bounded reference with substantial quality cost and coupling. |
+| Sarcasm | Qwen2.5-7B-Instruct; ordinary neutral replies | GCAD at blocks 9–19, base coefficient 2, scale 1.5 and a 160-token cap | The setting passed the study's held-out criteria. Sarcasm was 63.78 versus 0.06 for baseline and 0 for the random direction. Of 32 responses, 29 scored at least 50. Coherence fell from 89.59 to 70.72 and impoliteness rose from 1.63 to 38.75. |
+| Sarcasm | Qwen3.8-27B NF4; neutral English questions | GCAD at six full-attention blocks, compared with unsteered and prompted responses | The initial strengths showed little effect. Higher strengths produced strong sarcasm, but both missed the coherence criteria. [Study results](qwen38_sarcasm_results.md) |
 
 All block numbers are zero-based. Numerical strengths have different units
 across methods and vector banks. A coefficient of 5 is not a common behavioral

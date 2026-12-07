@@ -4,39 +4,14 @@
 update, gradient flow, memory accounting and training objective used in this
 workflow. The [shared theoretical background](learning_foundations.md) specifies the notation.
 
-Agreed with the user on 2026-11-12. The first implementation uses the pinned
-Qwen/Qwen3-4B checkpoint. Learning quantization and fine-tuning remains the main
-project goal; scientific-writing gains are an experimental outcome, not assumed.
-The routine policy below was updated after the calibration pilot and reviewed
-with Claude following the user's workflow discussion.
-
-Current publication status (2026-11-16): the NF4 base and PRL Writing QLoRA
-adapter are public. The GSM8K adapter repository was deleted after verifying an
-ignored archive of all three reachable revisions (42 file entries). See the
-[transition receipt](../results/hf_visibility_transition_01.json) and
-[release index](../releases/README.md). The fixed7B joint study/guide is also
-complete and [publicly verified](../results/steering_publication_joint_04.json):
-all12 arms measured,0/5 combined candidates qualified; strong coupling and
-coherence costs remain visible. Friendly-PF scores are distinct from the
-separate post-hoc literal lexical audit. The [DECCP7B baseline](deccp_headroom_closeout.md)
-is also complete and did not meet prespecified headroom criteria: English
-1 refusal+7 evasions/36, controls0/11; Chinese0+5/11 is descriptive only. Grader-classified
-evasion has a subjective boundary and is distinct from explicit refusal; this did not score missing facts or
-accuracy. No intervention/refusal model followed that DECCP screen; its 25
-held-out rows remain ungenerated. A separate conventional 7B subtraction study
-subsequently completed and its [experimental direction/runtime](https://huggingface.co/RenormalizationTech/qwen2.5-7b-refusal-steering-experiment)
-is public, with the original nulls and selected-case limits preserved. See the
-[current release index](../releases/README.md). Qwen3-14B remains historical only.
-The official Qwen3.8-27B text-only NF4 load/save/reload smoke is complete;
-the [2026-11-17 release plan](qwen38_release_plan.md) selects NF4 plus Q4_K_M
-and independent QASPER QA/evidence and PRL grounded-abstract adapters. The fixed
-base screen and public-base reload checks are complete. Both adapters finished
-training; PRL failed its locked science gates, while QASPER passed its fixed
-text-only task and retention gates. All four 27B packages are public with
-anonymous-download and GPU-reload verification. The separate sarcasm
-study is deferred to reserve GPU capacity. The
-[reproduction guide](reproduce.md) separates environments and portable checks
-from historical artifact-dependent workflows.
+Model adaptation trains a small set of additional weights for a specific task.
+Quantization reduces the storage and memory needed for the base model. The
+workflow below grew out of the 4B physics-text study. For the subsequent studies,
+see the [Qwen3.8-27B adapter results](qwen38_qlora_results.md) and the
+[Gemma 4 QASPER results](gemma4_qasper_results.md). The
+[reproduction guide](reproduce.md) lists portable checks and instructions for
+running published artifacts. The [release catalog](../releases/README.md) lists
+available packages and their exact revisions.
 
 ## Scope: adapter training and behavioral research
 
@@ -49,11 +24,8 @@ Persona prompting changes inference-time instructions and supplies a reference
 for desired written behavior. Persona activation steering changes hidden states
 during inference. Neither trains the physics adapter. P1 used the unadapted
 BF16 base; its physics/math questions checked content retention, not PRL writing
-or physics-adapter improvement. See the [project map](project_tracks.md) for
-methods, completed status and the user-selected profanity/rudeness/sarcasm
-objective: isolated controls first on 4B, then a separate simultaneous study.
-The fixed 4B transfer is complete. Future model options are Qwen3.8-27B and
-Gemma 4; Qwen3-14B is retained as historical evidence, not a future target.
+or physics-adapter improvement. The [steering results](steering_reference.md)
+cover the separate experiments on refusal, profanity, impoliteness and sarcasm.
 
 ## Routine workflow after the calibration pilot
 
@@ -93,31 +65,9 @@ The physics choice of rank 128, LR 5e-5 and seed 42 belongs to that model/corpus
 experiment. A new task gets its own declared configuration. Adapter storage of
 1–5 GB is an upper allowance, not a minimum target.
 
-The original learning milestone is complete, including GSM8K instruction tuning.
-Another [task-specific instruction-tuning exercise](next_sft_pilot.md) is optional
-backlog. Reporting, the early tone-construction attempts and refusal studies
-have completed; [persona P1](persona_prompt_execution.md) was a separate
-prompt-only reference and did not validate an activation-steering configuration.
-The behavioral track tests profanity, rudeness and sarcasm individually on 4B,
-then considers simultaneous controls as described in
-[the roadmap](project_tracks.md). The bounded rating calibration passed, and the
-[profanity pilot closed with a development null](profanity_steering_execution.md).
-The separately registered [rudeness and sarcasm pilots](isolated_persona_traits_execution.md)
-also closed with development nulls, after accepted fixtures/code and 16 passing
-CPU checks. A null closes its registered study without validating that control.
-Those historical pilots did not establish quality-preserving 4B control;
-the later fixed4B transfer also qualified no controller. The user selected the [literature-first isolated workflow](persona_literature_workflow.md).
-New steering tasks first audit successful author code/data and establish a
-bounded method adaptation before custom changes. Consolidate each isolated
-workflow after its result. One separately registered7B joint study is now
-complete with no qualifying combined candidate; no further tuning follows automatically. Rudeness and profanity PV
-grids closed with nulls. SAPS sarcasm passed its registered paraphrase reference
-and compact capability checks, with reduced meaning preservation; this is not
-generic persona control. See the [completed execution record](persona_reference_execution.md).
-Steering changes activations during inference;
-the routine adapter-training steps above apply only when a new training exercise
-is explicitly selected. Review management plans with Claude first and delegate
-code implementation to the worker.
+For an example of a task-specific adapter, see the
+[QASPER evaluation](qwen38_qlora_results.md#qasper-gain-beyond-prompting).
+For an example of domain-text adaptation, see the 4B physics pilot below.
 
 ## Artifact lineage
 
@@ -166,15 +116,9 @@ flowchart TD
 
 ## Completed physics-style pilot; assessment deferred
 
-The user wants physics writing to remain a lightweight exercise in learning the
-rough PRL language and structure. Further physics training and writing-quality
-assessment are deferred. The completed learning/release milestone is not blocked
-on human ratings. Later Claude/Codex reviews will be labeled AI judgments; human
-review is optional. Existing results retain their actual unrated status.
-
-The core purpose of this branch is to show that we can fine-tune with LoRA/QLoRA
-on physics data. Its training objective and experimental adapter remain separate
-from persona prompting, emotional tone and inference-time activation steering.
+The 4B physics pilot tested fine-tuning on research articles. It measured how
+well the adapter fit held-out text and tracked performance on general tasks.
+The pilot did not collect human writing ratings.
 
 The pilot collected 100 PRL-associated condensed-matter **theory** papers,
 balancing topics rather than selecting one subfield. Publication associations
@@ -275,15 +219,14 @@ and final-test items separate, including when splitting a labeled validation set
 Report per-task results, paired differences, uncertainty, invalid outputs and
 truncation; do not hide regressions in a single mean.
 
-When writing assessment resumes, use held-out papers and compare responses
+For writing assessment, use held-out papers and compare responses
 generated from the same source evidence. Check scientific fidelity
 (claims, equations, numbers and citations), clarity, concision, organization,
 accessibility and supported framing of significance. Preserve paired outputs in
 randomized, blinded review packets. Automatic checks and model ratings are
-diagnostics; human preference is pending until actual human review occurs.
+diagnostics. Human preference requires human ratings.
 AI ratings must identify the judge, rubric, prompt version and compared
-conditions, preferably with blinded A/B identities. The existing review packets
-remain available; no new ratings are required now. Held-out token-weighted loss
+conditions, preferably with blinded A/B identities. Held-out token-weighted loss
 is a separate objective metric and does not establish better writing.
 
 Budget evaluations in prompt/output tokens and measure throughput on each model.

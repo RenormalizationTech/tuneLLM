@@ -31,8 +31,7 @@ folder. Private bank files must be retained locally with their manifest.
 
 ## For subsequent models
 
-Discuss scientific choices with Claude first and let the code worker implement
-them. Start with the established GCAD extraction and intervention functions.
+Start with the established GCAD extraction and intervention functions.
 Create fresh matched positive/clean responses and model-specific delta/key/demand
 tensors; do not copy Qwen vectors into a different checkpoint. Keep source,
 model, prompt rendering, fit data, sites, strengths, seeds and evaluation split
@@ -41,5 +40,5 @@ lock one candidate, and confirm it against a baseline and random control on
 held-out questions. Retain a setting only under the predefined style/quality
 rule; document a null and missing-source limitations without an automatic rescue.
 
-This completes the requested three-method profanity comparison. Joint control
-and further model transfer remain separate future decisions.
+The [joint-control study](gcad_and_combined_control.md) evaluated combinations
+of traits in a separate experiment.

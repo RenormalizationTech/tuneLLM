@@ -42,6 +42,8 @@ Older receipts may say private, unpublished or awaiting deployment. They describ
 that receipt's time; [the current release index](../releases/README.md) and
 [current roadmap](../docs/project_tracks.md) describe present status. Do not edit
 old results to update those labels. Add a new dated receipt for a later action.
+The [4B and 7B model-card refresh](huggingface_card_refresh_03.json) records the
+new card revisions and verifies that non-card files match the earlier releases.
 Raw generations, judge journals, checkpoints and detailed local verification
 reports are retained under ignored `outputs/` and `artifacts/`.
 

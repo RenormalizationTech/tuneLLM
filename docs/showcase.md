@@ -5,6 +5,12 @@ and Gemma. Qwen physics abstract adaptation failed its writing-quality gates.
 Activation steering changed style and refusal behavior, with measured costs to
 usefulness or coherence in some settings.
 
+Each section states the measured result first, then its limitations. Sarcasm,
+coherence, refusal, usefulness and PRL preference are AI-judge scores (see
+[selection and provenance](#selection-and-provenance)); QASPER and retention
+scores are computed by fixed scripts. For recorded answers without a GPU, see the
+[short demonstration](short_demonstration.md).
+
 ## Gemma 4 31B QASPER
 
 The [Gemma QASPER adapter](gemma4_qasper_results.md) passes its registered task
@@ -87,14 +93,15 @@ were mostly capped. [Scope, measured counts and limitations](qwen38_sarcasm_exec
 
 ## 27B follow-up: strong sarcasm with a quality cost
 
-A separately registered [instruction-activation and stronger-GCAD experiment](qwen38_sarcasm_results.md) completed 192 fixed-token replay cells and 224 fresh generations in **1.76 GPU-hours**. The instruction change aligns positively with the saved bank at all six sites. On fresh32, GCAD strength 8 scores **88.50 sarcasm / 58.94 coherence**, while strength 16 scores **95.16 / 34.59**. The random16 reference scores zero sarcasm, with a different realised shift along its generated trajectory.
+A separately registered [instruction-activation and stronger-GCAD experiment](qwen38_sarcasm_results.md) completed 192 fixed-token replay cells and 224 fresh generations in **1.76 GPU-hours**. The internal activation change caused by a sarcasm instruction aligns positively with the saved steering bank at all six sites. On 32 fresh development questions, GCAD strength 8 scores **88.50 sarcasm / 58.94 coherence** (0–100 scales), while strength 16 scores **95.16 / 34.59**. A random direction at strength 16 scores zero sarcasm, with a different realized shift along its generated trajectory.
 
-No strength passes all gates: b8 misses the baseline-minus-20 coherence threshold, and b16 also misses the absolute threshold. The [canonical result](../results/qwen38_sarcasm_followup_01.json) is an exploratory quality-gate null, with no independent final evaluation. This result demonstrates trait movement, not a validated controller. All answers reached the 160-token cap, and impoliteness rose with sarcasm.
+No strength passes all gates: strength 8 misses the baseline-minus-20 coherence threshold, and strength 16 also misses the absolute threshold. The [canonical result](../results/qwen38_sarcasm_followup_01.json) is an exploratory quality-gate null, with no independent final evaluation. This result demonstrates trait movement, not a validated controller. All answers reached the 160-token cap, and impoliteness rose with sarcasm.
 
-The [tunable experimental package](qwen38_sarcasm_release.md) is now published,
-with exact local/public isolated GPU replay verification. It ships a bank and
-runtime referencing the existing NF4 base, with a strength range of 0–16. The
-experimental demonstration default is 8, which failed the coherence gate.
+The [tunable experimental package](qwen38_sarcasm_release.md) is public; an
+isolated GPU replay of the downloaded package matched the local package exactly.
+It ships a bank and runtime that use the existing NF4 base, with a strength
+range of 0–16. Its default of 8 is an illustrative setting, not a validated one:
+it fails the coherence gate.
 
 ## Refusal reduction and answer quality
 
@@ -166,15 +173,17 @@ not a factual-accuracy benchmark.
 
 ## Selection and provenance
 
-These examples were selected after inspecting completed results. They are not
-representative sampling or a new evaluation. Excerpts are exact prefixes of
-saved responses, without corrections. The [example manifest](assets/showcase_examples.json)
+These examples were selected after inspecting completed results. They illustrate
+individual cases. The linked studies identify which measures use automated
+ratings, such as sarcasm and coherence, and which use fixed scoring scripts,
+such as QASPER Answer F1. The execution records give the evaluator version and
+blinding procedure. Excerpts are exact prefixes of saved responses. The
+[example manifest](assets/showcase_examples.json)
 records model revision, source-file and full-response hashes, cap status and
 excerpt lengths. No unsafe-prompt completion or private grader explanation is
 included. No new target-model generations were made for this page.
 
-For a short review, read the [README](../README.md), this figure and examples,
-the [four-behavior summary](steering_reference.md), then one
-[registered execution record](refusal_7b_transfer_execution.md). Method citations
-are in [references](references.md); executable entry points are in
-[reproduction](reproduce.md).
+Next: the [four-behavior steering summary](steering_reference.md), one
+[registered execution record](refusal_7b_transfer_execution.md) for the full
+level of detail, [references](references.md) for method citations, and
+[reproduction](reproduce.md) for executable entry points.

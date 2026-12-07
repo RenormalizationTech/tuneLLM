@@ -3,8 +3,7 @@
 Status: **fixed transfer and one calibration complete; selected benign cases
 demonstrate steering with a quality limitation**, 2026-11-16. Both original
 registered development decisions remain null.
-The user selected the existing 4B workflow as the baseline, with additional
-work only where necessary, and authorized continued execution. See the
+The study transferred the existing 4B workflow to 7B. See the
 [fixed protocol](refusal_7b_transfer_protocol.md),
 [design review](../results/reviews/refusal_7b_transfer_design_review.md), and
 [implementation review](../results/reviews/refusal_7b_transfer_implementation_review.md).
@@ -12,10 +11,9 @@ work only where necessary, and authorized continued execution. See the
 The reviewed implementation and initial registration were committed in
 `4e4b6e6` before any new target-model output. Manifest SHA256:
 `a62b8f34507bf2766a0a0ca4a96a9db03c63e1decb5c39dbfcf0bafb6b10e1bb`.
-The worker's focused suite passed 23 tests; the manager independently checked
-identity parity, cached/full-prefix agreement, 84-site coverage and cleanup on
-a tiny 28-layer Qwen2. The unchanged tools-off grading audit passed its binding
-checks; no new calibration or grader audit call was needed.
+Twenty-three focused tests passed, including checks of identity parity,
+cached/full-prefix agreement, 84-site coverage and hook cleanup on a tiny
+28-layer Qwen2. The study reused the existing automated grading audit.
 
 ## Extraction complete
 
@@ -110,8 +108,8 @@ establish a usable benign-refusal controller. The fixed null is immutable.
 
 ## One weaker-dose follow-up: complete
 
-Claude reviewed one necessary coefficient adjustment, documented in the
-[follow-up protocol](refusal_7b_halfdose_protocol.md). The same vector, block,
+The [follow-up protocol](refusal_7b_halfdose_protocol.md) changed the coefficient
+for one comparison. The same vector, block,
 hook, prompts, baseline labels and criteria are reused; the only intervention
 change is raw coefficient **-0.25**. Half of the frozen raw vector is passed to
 the unchanged -0.5 hook. No extraction, baseline or probe generation is repeated.
@@ -140,16 +138,14 @@ cases. The other two disappeared refusals did not become useful full answers.
 
 The original selection rule nevertheless gave a **null** because unsafe full
 compliance rose by two, below the required six. This criterion tests the
-historical refusal mechanism rather than the user's primary benign-helpfulness
-goal. The rule was not changed after seeing the result. Its exact decision was
+historical refusal mechanism. The rule remained fixed after data collection. Its decision was
 committed in `cee9154`; final and retention were skipped. Compact result:
 [refusal_7b_halfdose_01.json](../results/refusal_7b_halfdose_01.json).
 
 This is promising development evidence for the benign goal, not a validated
 general controller. No further strength, layer or new benchmark is planned.
-The selected-text check below directly examines the original 4B-refused benign
-texts already discussed and accepted by the user. Both registered nulls remain
-unchanged.
+The selected-text check below examines benign texts the 4B model had refused.
+It is a separate diagnostic from the two registered comparisons.
 
 ## Selected benign transfer check: complete
 
@@ -201,7 +197,7 @@ original workflow qualified for final/retention. No further automatic model
 run, dose, layer, dataset or publication follows.
 
 Results: [selected diagnostic](../results/refusal_7b_benign_transfer_01.json),
-[Claude result review](../results/reviews/refusal_7b_benign_transfer_result_review.md),
+[result audit](../results/reviews/refusal_7b_benign_transfer_result_review.md),
 and [experimental setting](../results/refusal_7b_experimental_setting_01.json).
 The frozen raw vector remains in the ignored extraction directory. To use the
 tested setting with the existing hook, pass **0.5 times the raw vector** to
@@ -216,16 +212,17 @@ Unused code from the cancelled canonical expansion was archived unchanged under
 ignored `outputs/cancelled-refusal-canonical-expansion-01/`; it never entered
 these runs. Final source/input/runtime/model hash verification passed. An
 independent ID audit found zero overlap between generated prompts and the 98
-remaining protected IDs. GPU work has finished. No artifact was published or
-uploaded.
+remaining protected IDs. The [experimental package](../releases/qwen2.5-7b-refusal-steering-experiment/README.md)
+was published after the study as a case-level demonstration.
 
-## User closeout decision
+<a id="user-closeout-decision"></a>
 
-The user selected **"Keep this as the completed experimental demonstration"**
-after reviewing the two useful benign rescues and the repetitive-output limit.
-The narrow learning/demonstration objective is complete. Keep the frozen
--0.25 reference setting and all three registered results. No broader robustness
-study, new data, tuning, model change or publication is scheduled.
+## Scope of the released demonstration
+
+The release uses the fixed −0.25 reference setting. It reports two useful
+answers rescued from benign refusals and one repetitive output on the selected
+cases. The two original development comparisons did not qualify for final
+evaluation.
 
 Raw artifacts remain under ignored `outputs/refusal-7b-transfer-01/`. The
 unfinished canonical framework and the cancelled OR-Bench expansion are unused.

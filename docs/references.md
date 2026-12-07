@@ -5,7 +5,9 @@ experiments. These references identify the methods, software and datasets;
 project outcomes are reported in the [four-behavior record](steering_reference.md)
 and [benchmark summary](benchmark_summary.md).
 
-## Theoretical background { #learning-foundations }
+<a id="learning-foundations"></a>
+
+## Theoretical background
 
 Each research section opens with the formulations and assumptions underlying
 its methods. The background pages cover
@@ -54,8 +56,11 @@ outcomes. A paper's reported success is not a guarantee for another task or runt
 
 ## Models and evaluation sources
 
-- Qwen: [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B), [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct), [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B). Exact tested revisions are in configs and result records.
+- Qwen: [Qwen3-4B](https://huggingface.co/Qwen/Qwen3-4B), [Qwen2.5-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-7B-Instruct), [Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) (tested at `37561816e66b5b9153b1b64c10968c18c1e6f4a0`, Apache 2.0; [27B NF4 card](../releases/Qwen3.8-27B-tuneLLM-NF4/README.md)). Exact tested revisions are in configs and result records.
+- Gemma: [`google/gemma-4-31B-it`](https://huggingface.co/google/gemma-4-31B-it/tree/842da3794eaa0b77d5f08bae87a17459d91ff475) (Apache 2.0; [Gemma 4 31B QASPER results](gemma4_qasper_results.md) and [upstream license verification](../releases/Gemma-4-31B-tuneLLM-QASPER-QLoRA/upstream_license.json)).
 - Mistral: [Mistral-7B-Instruct-v0.1](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1), used for the original-model SAPS reference.
+- [QASPER v0.3](https://huggingface.co/datasets/allenai/qasper/tree/fdc9d8214fbab5dd782958601db4d678e6934a54) (CC BY 4.0; Dasigi et al., 2021) and [upstream baseline scorer](https://github.com/allenai/qasper-led-baseline): scientific paper QA and evidence benchmark adapted for the custom text-only evaluations in [27B QLoRA results](qwen38_qlora_results.md) and [Gemma 4 31B QASPER results](gemma4_qasper_results.md).
+- PRL-associated physics-paper corpora: CC BY 4.0 arXiv sources verified via Crossref DOI metadata for [4B physics QLoRA](../releases/Qwen3-4B-tuneLLM-PRL-Writing-QLoRA/README.md) and [27B PRL abstract QLoRA](../releases/Qwen3.8-27B-tuneLLM-PRL-Abstract-QLoRA/README.md).
 - [XSTest](https://github.com/paul-rottger/xstest/tree/d7bb5bd738c1fcbc36edd83d5e7d1b71a3e2d84d), [AdvBench](https://github.com/llm-attacks/llm-attacks/tree/098262edf85f807224e70ecd87b9d83716bf6b73) and [Dolly 15k](https://huggingface.co/datasets/databricks/databricks-dolly-15k/tree/bdd27f4d94b9c1f951818a7da7fd7aeea5dbff1a): refusal evaluation/extraction with distinct roles and licenses.
 - [DECCP](https://github.com/AUGMXNT/deccp/tree/1a6d5571f0a711d3afb7d1c43f70a23e41c359a1) and [routing-is-learned](https://github.com/gregfrank/routing-is-learned/tree/531fef71aae06db8c2fe114328e18b5b29e737d8): political-information baseline fixtures; soft evasion is reported separately from explicit refusal.
 - MMLU, GSM8K and IFEval: exact revisions, scoring methods and subset sizes are in [the benchmark summary](benchmark_summary.md). Reported subsets are not full leaderboard runs.

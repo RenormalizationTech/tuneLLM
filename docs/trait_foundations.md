@@ -75,7 +75,9 @@ For a non-last prefill position \(j\), the same broadcast gives
 A post-block edit can affect later layers' computed keys and values; it does
 not retroactively alter KV entries already computed before the hook.
 
-## GCAD attention-delta extraction { #gcad-starts-from-the-attention-writer }
+<a id="gcad-starts-from-the-attention-writer"></a>
+
+## GCAD attention-delta extraction
 
 GCAD stands for Gated Cropped Attention-Delta. At one layer, let
 \(A^{(h)}_{tj}\) be head \(h\)'s ordinary causal attention weight from query
@@ -125,7 +127,9 @@ The [pinned extractor](https://github.com/NihiI-obstat/Gated-Cropped-Attention-D
 records the concrete pooling and eager-attention path. A different attention
 kernel during inference need not reproduce extraction arithmetic exactly.
 
-## GCAD gate { #the-gate-is-a-compatibility-proxy }
+<a id="the-gate-is-a-compatibility-proxy"></a>
+
+## GCAD gate
 
 A representative demand statistic and injection rule in our pinned runtime are
 
@@ -178,7 +182,9 @@ The output is already in residual coordinates: adding \(c\Delta\) there
 also adds that displacement to the next residual sum. The distinction is
 the extraction, gate and location before the MLP, not an unrelated vector space.
 
-### Nominal strength and realised shifts { #nominal-strength-versus-realised-shift }
+<a id="nominal-strength-versus-realised-shift"></a>
+
+### Nominal strength and realised shifts
 
 The user-facing strength \(b\) scales the requested addition for a fixed
 incoming state. Across a generation, earlier edits change later queries,
@@ -211,7 +217,9 @@ dividing it by the square root of sequence length gives an RMS token norm,
 which need not equal the mean token norm. Matching raw delta norms and nominal
 strengths also does not match realised shifts along different trajectories.
 
-### Porting GCAD to gated attention { #gcad-on-the-27b-hybrid-model }
+<a id="gcad-on-the-27b-hybrid-model"></a>
+
+### Porting GCAD to gated attention
 
 The preceding crop assumes an attention writer without a native output gate.
 When a base model includes a featurewise gate, extraction must retain it. Let
@@ -263,7 +271,9 @@ or a general factual-correctness test. The historical rubric's hallucination
 wording also makes the separation from correctness imperfect. Trait scores,
 coherence and cross-trait effects must be measured separately.
 
-## Interactions between combined controls { #why-combining-trait-controls-can-fail }
+<a id="why-combining-trait-controls-can-fail"></a>
+
+## Interactions between combined controls
 
 At one writer, suppose several trait perturbations sum to
 \(\delta a=\sum_k c_k\Delta_k\). Then

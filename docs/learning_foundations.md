@@ -43,7 +43,9 @@ For \(h=(3,4)\), \(\|h\|_2=5\). For unit \(u=(1,0)\),
 Cosine similarity instead divides the dot product by both norms and lies
 between \(-1\) and \(1\) for nonzero vectors.
 
-## Autoregressive likelihood and decoding { #from-logits-to-a-generated-sequence }
+<a id="from-logits-to-a-generated-sequence"></a>
+
+## Autoregressive likelihood and decoding
 
 A decoder assigns a distribution to the next token. If its logits are
 \(z\in\mathbb R^{|\mathcal V|}\), where \(\mathcal V\) is the vocabulary,
@@ -66,7 +68,9 @@ first tokens do not prove equal logits or equal later outputs. These
 autoregressive ideas underlie modern language-model training; see
 [Radford et al., Language Models are Unsupervised Multitask Learners, section 2](https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf).
 
-## Supervised objectives and loss reduction { #what-a-supervised-loss-actually-rewards }
+<a id="what-a-supervised-loss-actually-rewards"></a>
+
+## Supervised objectives and loss reduction
 
 For example \(i\), let \(n_i\) be the number of supervised answer tokens.
 Teacher forcing supplies the reference prefix \(y_{i,<t}\):
@@ -130,7 +134,7 @@ Here \(g_t\) is the gradient, \(\eta_t\) the learning rate,
 \(\lambda\) weight decay, and \(\epsilon>0\) a numerical stabilizer.
 Squares and divisions are elementwise; moments start at zero.
 These are the mathematical update rules, not an exact specification of every
-mixed-precision kernel. See
+mixed-precision kernel.
 [Kingma and Ba, Adam](https://arxiv.org/abs/1412.6980) defines the moments;
 [Loshchilov and Hutter, AdamW](https://arxiv.org/abs/1711.05101)
 separates weight decay from that adaptive update.
@@ -208,7 +212,9 @@ Grouped-query attention shares each KV head across several query heads;
 Some architectures also normalize queries/keys before rotation; the exact
 ordering belongs to the tested implementation.
 
-## Evaluation beyond likelihood { #why-lower-loss-is-not-the-whole-evaluation }
+<a id="why-lower-loss-is-not-the-whole-evaluation"></a>
+
+## Evaluation beyond likelihood
 
 Training minimizes a reference-based surrogate. The intended outcome may
 instead be grounded answers, good abstracts, useful responses or coherent style.

@@ -5,7 +5,7 @@ with coherence losses that failed the registered acceptance rules. **No tested
 strength passed all gates.** The original study closed as `development_null`;
 the separate stronger-setting follow-up closed as `exploratory_null_through_b16`.
 The [published tunable controls](qwen38_sarcasm_release.md) are an experimental
-demonstration, with strength 8 as the owner-selected default.
+demonstration. The example uses strength 8, which failed the coherence criterion.
 
 For the method shared with the 4B/7B studies, see the
 [trait-steering theoretical background](trait_foundations.md#gcad-starts-from-the-attention-writer).
